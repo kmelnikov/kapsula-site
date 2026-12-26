@@ -310,15 +310,28 @@
         }).join("");
       }
 
+      var GARMENT_PHOTOS = {
+        coat: "../assets/garments/coat.jpg",
+        coatAlt: "../assets/garments/coat-alt.jpg",
+        blazer: "../assets/garments/blazer.jpg",
+        sweater: "../assets/garments/sweater.jpg",
+        shirt: "../assets/garments/shirt.jpg",
+        trousers: "../assets/garments/trousers.jpg",
+        jeans: "../assets/garments/jeans.jpg",
+        boots: "../assets/garments/boots.jpg",
+        bag: "../assets/garments/bag.jpg"
+      };
+
       function getItemDisplay(it) {
         var c = COPY[lang];
+        var basePhoto = GARMENT_PHOTOS[it.id] || "";
         if (it.id === "coat" && zaraReplaced) {
-          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", status: c.badgeUpdated, statusClass: "", cardClass: "swapped" };
+          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", photo: GARMENT_PHOTOS.coatAlt, isOwn: false, status: c.badgeUpdated, statusClass: "", cardClass: "swapped" };
         }
         if (clientSwappedIds[it.id]) {
-          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, status: c.badgeMine, statusClass: "mine", cardClass: "swapped" };
+          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, photo: basePhoto, isOwn: true, status: c.badgeMine, statusClass: "mine", cardClass: "swapped" };
         }
-        return { name: it.name, store: it.store + " · " + c.storeAff, price: it.price, color: it.color, status: it.dead ? c.badgeDead : c.badgeOk, statusClass: it.dead ? "dead" : "", cardClass: it.dead ? "sold-out" : "" };
+        return { name: it.name, store: it.store + " · " + c.storeAff, price: it.price, color: it.color, photo: basePhoto, isOwn: false, status: it.dead ? c.badgeDead : c.badgeOk, statusClass: it.dead ? "dead" : "", cardClass: it.dead ? "sold-out" : "" };
       }
 
       function renderDynamic() {
@@ -338,7 +351,8 @@
             '<div class="garment-card ' + d.cardClass + '">' +
               '<div class="garment-art">' +
                 '<span class="status-badge ' + d.statusClass + '">' + d.status + '</span>' +
-                '<span class="swatch-circle" style="background:' + d.color + ';"></span>' +
+                '<img class="garment-photo" src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
+                (d.isOwn ? '<span class="own-swatch-pill" style="background:' + d.color + ';" title="' + d.name + '"></span>' : '') +
               '</div>' +
               '<div>' +
                 '<div style="font-weight:600;font-size:14px;">' + d.name + '</div>' +
@@ -353,15 +367,22 @@
           return activeFilter === "all" || o.tags.indexOf(activeFilter) !== -1;
         });
         document.getElementById("outfit-grid").innerHTML = visible.map(function (o) {
+          var labels = [];
           var tiles = o.ids.map(function (id) {
             var it = c.items.find(function (x) { return x.id === id; });
             var d = getItemDisplay(it);
-            return '<div class="mini-tile" style="border-bottom:4px solid ' + d.color + ';">' + d.name.split(" ")[0] + '</div>';
+            labels.push(d.name);
+            return (
+              '<div class="mini-tile ' + d.cardClass + '" title="' + d.name + '">' +
+                '<img src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
+              '</div>'
+            );
           }).join("");
           return (
             '<div class="outfit-card">' +
               '<div style="font-family:var(--font-serif);font-size:18px;">' + o.title + '</div>' +
               '<div class="outfit-swatches">' + tiles + '</div>' +
+              '<div class="outfit-pieces-line">' + labels.join(" · ") + '</div>' +
               '<div class="note">' + o.note + '</div>' +
             '</div>'
           );

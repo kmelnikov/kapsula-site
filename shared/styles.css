@@ -445,16 +445,45 @@ h2 {
 }
 
 .garment-art {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   border-radius: 12px;
-  background: var(--studio);
+  background: #F6F4EF;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(25, 23, 22, 0.05);
+}
+
+.garment-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.22s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.garment-card:hover .garment-photo {
+  transform: scale(1.03);
+}
+
+.garment-card.sold-out .garment-photo {
+  opacity: 0.62;
+  filter: grayscale(28%);
+}
+
+.own-swatch-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(25, 23, 22, 0.22);
 }
 
 .swatch-circle {
@@ -469,12 +498,14 @@ h2 {
   position: absolute;
   top: 8px;
   left: 8px;
+  z-index: 2;
   font-size: 11px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
-  background: var(--sage-soft);
+  background: rgba(227, 236, 229, 0.94);
   color: var(--sage);
+  backdrop-filter: blur(4px);
 }
 
 .status-badge.dead {
@@ -538,16 +569,36 @@ h2 {
 .mini-tile {
   aspect-ratio: 1 / 1;
   border-radius: 10px;
-  background: var(--studio);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
-  padding: 4px;
-  text-align: center;
+  background: #F6F4EF;
+  overflow: hidden;
+  position: relative;
   border: 1px solid var(--hairline);
+}
+
+.mini-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-tile.sold-out {
+  border-color: #D69B66;
+}
+
+.mini-tile.sold-out img {
+  opacity: 0.58;
+  filter: grayscale(28%);
+}
+
+.mini-tile.swapped {
+  border-color: var(--sage);
+}
+
+.outfit-pieces-line {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
 }
 
 .footer {
