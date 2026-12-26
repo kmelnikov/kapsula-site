@@ -3,119 +3,92 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kapsula · Żywa Kapsuła zamiast martwego PDF (Demo dla stylistek)</title>
-  <meta name="description" content="Interaktywne demo dla stylistek i autorek e-booków kapsułowych: podmień wyprzedany link z Zary u wszystkich klientek jednym kliknięciem." />
+  <title>Kapsula · Living Capsule instead of static Canva PDF</title>
+  <meta name="description" content="Interactive Living Capsule demo for personal stylists & capsule guide creators: fix sold-out Zara/COS links for all buyers in 1 click." />
   <link rel="stylesheet" href="../shared/styles.css" />
 </head>
 <body data-arm="demo">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="../"><span class="brand-dot"></span>Kapsula <span style="font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:600;">dla stylistek</span></a>
+      <a class="brand" href="../"><span class="brand-dot"></span>Kapsula <span id="brand-sub" style="font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:600;">dla stylistek</span></a>
       <div class="nav-actions">
-        <div class="mode-bar" role="tablist" aria-label="Tryb podglądu">
-          <button type="button" class="mode-btn active" data-mode="client">Tryb klientki</button>
-          <button type="button" class="mode-btn stylist" data-mode="stylist">Tryb stylistki ✦</button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-demo-lang="en">EN (UK/US)</button>
+          <button type="button" class="lang-btn active" data-demo-lang="pl">PL</button>
+        </div>
+        <div class="mode-bar" role="tablist" aria-label="View mode">
+          <button type="button" class="mode-btn active" data-mode="client" id="btn-mode-client">Tryb klientki</button>
+          <button type="button" class="mode-btn stylist" data-mode="stylist" id="btn-mode-stylist">Tryb stylistki ✦</button>
         </div>
       </div>
     </header>
 
     <section class="section" style="padding-bottom:18px;">
-      <span class="eyebrow cognac">Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji</span>
-      <h1>Studio Anna Kowalska · Kapsuła Jesień–Zima</h1>
-      <p class="lead" style="margin-bottom:14px;">
-        Twoje logo, Twoja estetyka i <strong>100% Twoich linków afiliacyjnych</strong>. Klientka otwiera zwykły link w przeglądarce, a Ty naprawiasz wyprzedane linki u wszystkich kupujących naraz.
-      </p>
+      <span id="demo-eyebrow" class="eyebrow cognac">Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji</span>
+      <h1 id="demo-title">Studio Anna Kowalska · Kapsuła Jesień–Zima</h1>
+      <p id="demo-lead" class="lead" style="margin-bottom:14px;"></p>
 
-      <!-- Live Dead-Link Alert (Interactive Killer Feature!) -->
       <div id="dead-link-banner" class="alert-banner">
         <div>
-          <strong id="banner-title">⚠ Wykryto wyprzedany produkt w Twoim PDF: Trencz beżowy Zara (404)</strong>
-          <p id="banner-desc" class="note" style="color:inherit;margin-top:4px;">
-            420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:
-          </p>
+          <strong id="banner-title"></strong>
+          <p id="banner-desc" class="note" style="color:inherit;margin-top:4px;"></p>
         </div>
-        <button id="swap-zara-btn" type="button" class="btn btn-accent">
-          Podmień u 420 klientek (1 klik) →
-        </button>
+        <button id="swap-zara-btn" type="button" class="btn btn-accent"></button>
       </div>
 
-      <!-- Stylist vs Client Context Tip -->
       <div class="card" style="padding:14px 18px;margin-bottom:20px;background:var(--surface-alt);">
-        <p id="mode-tip" class="note" style="color:var(--ink);">
-          <strong>Widok klientki:</strong> kliknij <em>„Podstaw swoją rzecz”</em> na dowolnym ubraniu poniżej, aby zobaczyć jak klientka łączy Twoją kapsułę z ubraniami, które już ma w szafie. Przełącz na <strong>Tryb stylistki</strong> u góry, aby przetestować aktualizację linku.
-        </p>
+        <p id="mode-tip" class="note" style="color:var(--ink);"></p>
       </div>
 
-      <!-- Items Grid -->
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-        <h2>Elementy kapsuły (8 szt.)</h2>
-        <span class="note">Wszystkie linki zachowują Twój kod afiliacyjny (UTM / Awin / ShopMy)</span>
+        <h2 id="items-heading">Elementy kapsuły (8 szt.)</h2>
+        <span id="utm-note" class="note"></span>
       </div>
       <div id="items-grid" class="items-grid"></div>
     </section>
 
-    <!-- Interactive Outfits Filterable by Occasion & Weather -->
     <section class="section" style="padding-top:10px;">
-      <h2>Gotowe zestawy (filtruj okazją i pogodą)</h2>
-      <div class="chip-row" id="occasion-filters">
-        <button type="button" class="filter-chip active" data-filter="all">Wszystkie (6)</button>
-        <button type="button" class="filter-chip" data-filter="biuro">Biuro</button>
-        <button type="button" class="filter-chip" data-filter="spacer">Spacer · Deszcz 4°C</button>
-        <button type="button" class="filter-chip" data-filter="kolacja">Kolacja</button>
-      </div>
+      <h2 id="outfits-heading">Gotowe zestawy (filtruj okazją i pogodą)</h2>
+      <div class="chip-row" id="occasion-filters"></div>
       <div id="outfit-grid" class="outfit-grid"></div>
     </section>
 
-    <!-- Pilot CTA Form -->
     <section class="section" id="pilot-form">
       <div class="card">
-        <span class="eyebrow">Pilotaż w Warszawie / Polsce · Pierwszy PDF gratis</span>
-        <h2>Przerobię Twój gotowy PDF z Canvy na taką żywą kapsułę w 24h</h2>
-        <p class="note" style="margin-bottom:14px;">
-          Zostajesz przy Canvie do projektowania. Wysyłasz gotowy plik PDF, a dostajesz prywatny interaktywny link do przetestowania z klientkami. Zero marketplace'u i zero konkurencji innych stylistek.
-        </p>
+        <span id="pilot-eyebrow" class="eyebrow"></span>
+        <h2 id="pilot-title"></h2>
+        <p id="pilot-note" class="note" style="margin-bottom:14px;"></p>
 
         <form class="form-grid" data-kapsula-form="pilot_request">
           <div class="field">
-            <label class="field-title" for="stylist_contact">Twój Instagram lub e-mail</label>
-            <input class="input" id="stylist_contact" name="email" type="text" required placeholder="@twojprofil lub kontakt@twojadomena.pl" />
+            <label class="field-title" for="stylist_contact" id="lbl-contact"></label>
+            <input class="input" id="stylist_contact" name="email" type="text" required placeholder="@yourhandle or hello@yourdomain.com" />
           </div>
 
           <div class="field">
-            <label class="field-title">Jak sprzedajesz kapsuły?</label>
-            <div class="pill-group">
-              <label class="pill-choice"><input type="radio" name="segment" value="2b_ebook" checked /><span>E-book / PDF sezonowy (wielu kupujących)</span></label>
-              <label class="pill-choice"><input type="radio" name="segment" value="2a_1on1" /><span>Indywidualne lookbooki 1:1 dla klientek</span></label>
-            </div>
+            <label class="field-title" id="lbl-segment"></label>
+            <div class="pill-group" id="segment-pills"></div>
           </div>
 
           <div class="field">
-            <label class="field-title">Który pakiet po darmowym teście byłby dla Ciebie najwygodniejszy?</label>
-            <div class="pill-group">
-              <label class="pill-choice"><input type="radio" name="plan" value="free_test" checked /><span>Najpierw darmowy test 1 PDF</span></label>
-              <label class="pill-choice"><input type="radio" name="plan" value="pack5_149pln" /><span>Pakiet 5 klientek · 149 zł (bez abonamentu)</span></label>
-              <label class="pill-choice"><input type="radio" name="plan" value="drop_249pln" /><span>Sezonowy drop (bez limitu klientek) · 249 zł</span></label>
-            </div>
+            <label class="field-title" id="lbl-plan"></label>
+            <div class="pill-group" id="plan-pills"></div>
           </div>
 
-          <button class="btn btn-accent btn-block" type="submit" data-track-cta="pilot_submit">
-            Chcę darmową przeróbkę mojego PDF (24h)
-          </button>
+          <button id="btn-pilot-submit" class="btn btn-accent btn-block" type="submit" data-track-cta="pilot_submit"></button>
         </form>
 
         <div id="form-success" class="success-box">
-          <strong>Zgłoszenie przyjęte!</strong>
-          <p style="margin:8px 0 12px;">
-            Odezwę się z krótką instrukcją, gdzie podesłać plik PDF. Pierwszą żywą kapsułę dostaniesz w ciągu 24 godzin.
-          </p>
-          <a class="btn btn-outline" data-mailto-fallback href="mailto:kapsula@melnikov.pl">Wyślij plik PDF e-mailem (1 klik)</a>
+          <strong id="succ-title"></strong>
+          <p id="succ-desc" style="margin:8px 0 12px;"></p>
+          <a id="succ-mailto" class="btn btn-outline" data-mailto-fallback href="mailto:kapsula@melnikov.pl"></a>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <span>Kapsula · Shopify dla lookbooków kapsułowych</span>
-      <span>Kontakt: dev@melnikov.pl · kapsula@melnikov.pl</span>
+      <span id="footer-brand"></span>
+      <span>dev@melnikov.pl · kapsula@melnikov.pl</span>
     </footer>
   </div>
 
@@ -123,75 +96,236 @@
   <script src="../shared/tracker.js"></script>
   <script>
     (function () {
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get("lang") === "en" ? "en" : "pl";
       var mode = "client";
       var zaraReplaced = false;
       var activeFilter = "all";
       var clientSwappedIds = {};
 
-      var items = [
-        { id: "coat", name: "Trencz beżowy", store: "Zara", price: "399 zł", color: "#CBB69B", dead: true, ownName: "Mój oliwkowy płaszcz", ownColor: "#5D664B" },
-        { id: "blazer", name: "Marynarka wełniana", store: "Massimo Dutti", price: "699 zł", color: "#2D3135", dead: false, ownName: "Moja czarna marynarka", ownColor: "#1F2124" },
-        { id: "sweater", name: "Sweter z merynosa", store: "COS", price: "420 zł", color: "#24344D", dead: false, ownName: "Mój kremowy golf", ownColor: "#EAE3D2" },
-        { id: "shirt", name: "Koszula popelinowa", store: "Reserved", price: "159 zł", color: "#F3F0E8", dead: false, ownName: "Moja biała koszula", ownColor: "#FFFFFF" },
-        { id: "trousers", name: "Spodnie z kantem", store: "Answear", price: "299 zł", color: "#B8A58B", dead: false, ownName: "Moje ciemne jeansy", ownColor: "#2C3E57" },
-        { id: "jeans", name: "Proste jeansy", store: "Mango", price: "199 zł", color: "#355070", dead: false, ownName: "Moje czarne spodnie", ownColor: "#232528" },
-        { id: "boots", name: "Botki skórzane", store: "Kazar", price: "649 zł", color: "#232528", dead: false, ownName: "Moje mokasyny", ownColor: "#5A3D2E" },
-        { id: "bag", name: "Torba shopper", store: "Reserved", price: "179 zł", color: "#6B4C3B", dead: false, ownName: "Moja torebka na ramię", ownColor: "#3A2D28" }
-      ];
-
-      var outfits = [
-        { id: 1, title: "Zestaw 01 · Spotkanie w biurze", tags: ["biuro"], note: "Klasyczna baza + 100% linków aktywnych", ids: ["coat", "shirt", "trousers", "boots"] },
-        { id: 2, title: "Zestaw 02 · Chłodny spacer", tags: ["spacer"], note: "Ciepły merynos + warstwa przeciwdeszczowa", ids: ["coat", "sweater", "jeans", "boots"] },
-        { id: 3, title: "Zestaw 03 · Smart casual", tags: ["biuro", "kolacja"], note: "Strukturalna marynarka na cały dzień", ids: ["blazer", "shirt", "jeans", "bag"] },
-        { id: 4, title: "Zestaw 04 · Deszczowy dzień 4°C", tags: ["spacer", "biuro"], note: "Odporna warstwa wierzchnia i skórzane botki", ids: ["coat", "sweater", "trousers", "boots"] },
-        { id: 5, title: "Zestaw 05 · Kolacja w mieście", tags: ["kolacja"], note: "Ciemna paleta z ciepłym akcentem torby", ids: ["blazer", "sweater", "trousers", "bag"] },
-        { id: 6, title: "Zestaw 06 · Weekendowy luz", tags: ["spacer"], note: "Wygodne warstwy z 1 kolorem bazowym", ids: ["coat", "shirt", "jeans", "bag"] }
-      ];
-
-      function getItemDisplay(it) {
-        if (it.id === "coat" && zaraReplaced) {
-          return {
-            name: "Trencz wełniany (zamiennik)",
-            store: "Massimo Dutti · Twój UTM",
-            price: "549 zł",
-            color: "#BDA487",
-            status: "Zaktualizowano ✓",
-            statusClass: "",
-            cardClass: "swapped"
-          };
+      var COPY = {
+        pl: {
+          brandSub: "dla stylistek",
+          modeClient: "Tryb klientki",
+          modeStylist: "Tryb stylistki ✦",
+          eyebrow: "Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji",
+          title: "Studio Anna Kowalska · Kapsuła Jesień–Zima",
+          lead: "Twoje logo, Twoja estetyka i <strong>100% Twoich linków afiliacyjnych</strong>. Klientka otwiera zwykły link w przeglądarce, a Ty naprawiasz wyprzedane linki u wszystkich kupujących naraz.",
+          itemsHeading: "Elementy kapsuły (8 szt.)",
+          utmNote: "Wszystkie linki zachowują Twój kod afiliacyjny (UTM / Awin / ShopMy)",
+          outfitsHeading: "Gotowe zestawy (filtruj okazją i pogodą)",
+          filters: [
+            { id: "all", label: "Wszystkie (6)" },
+            { id: "biuro", label: "Biuro" },
+            { id: "spacer", label: "Spacer · Deszcz 4°C" },
+            { id: "kolacja", label: "Kolacja" }
+          ],
+          bannerDeadTitle: "⚠ Wykryto wyprzedany produkt w Twoim PDF: Trencz beżowy Zara (404)",
+          bannerDeadDesc: "420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:",
+          bannerDeadBtn: "Podmień u 420 klientek (1 klik) →",
+          bannerOkTitle: "✓ Zaktualizowano u 420 klientek na żywo (0 ponownych wysyłek PDF)",
+          bannerOkDesc: "Trencz Zara został podmieniony na dostępny Trencz Massimo Dutti we wszystkich 4 zestawach. Twój link afiliacyjny zarabia dalej.",
+          bannerOkBtn: "Cofnij demo",
+          tipStylist: "<strong>Tryb stylistki:</strong> monitorujemy linki w Twoim PDF. Kliknij <em>„Podmień u 420 klientek”</em>, a zmiana natychmiast pojawi się w każdym udostępnionym linku.",
+          tipClient: "<strong>Widok klientki:</strong> klientka nie musi zakładać konta ani instalować aplikacji. Kliknij <em>„Podstaw swoją rzecz”</em>, aby przymierzyć własne ubrania do Twojej kapsuły.",
+          badgeDead: "Wyprzedany · 404",
+          badgeOk: "Dostępny",
+          badgeUpdated: "Zaktualizowano ✓",
+          badgeMine: "Twoja rzecz",
+          storeAff: "link afiliacyjny",
+          storeMine: "Z Twojej szafy (offline)",
+          priceMine: "Już masz",
+          btnSwapZara: "Podmień u 420 klientek",
+          noteVerified: "Link zweryfikowany · UTM aktywny",
+          btnClientSwap: "Podstaw swoją rzecz",
+          btnClientBack: "Wróć do produktu ze sklepu",
+          replacementName: "Trencz wełniany (zamiennik)",
+          replacementStore: "Massimo Dutti · Twój UTM",
+          replacementPrice: "549 zł",
+          pilotEyebrow: "Pilotaż PL · Pierwszy PDF gratis",
+          pilotTitle: "Przerobię Twój gotowy PDF z Canvy na taką żywą kapsułę w 24h",
+          pilotNote: "Zostajesz przy Canvie do projektowania. Wysyłasz gotowy plik PDF, a dostajesz prywatny interaktywny link do przetestowania z klientkami. Zero marketplace'u i zero innych stylistek.",
+          lblContact: "Twój Instagram lub e-mail",
+          phContact: "@twojprofil lub kontakt@twojadomena.pl",
+          lblSegment: "Jak sprzedajesz kapsuły?",
+          segments: [
+            { val: "2b_ebook_pl", label: "E-book / PDF sezonowy (wielu kupujących)" },
+            { val: "2a_1on1_pl", label: "Indywidualne lookbooki 1:1 dla klientek" }
+          ],
+          lblPlan: "Który pakiet po darmowym teście byłby najwygodniejszy?",
+          plans: [
+            { val: "free_test", label: "Najpierw darmowy test 1 PDF" },
+            { val: "pack5_149pln", label: "Pakiet 5 klientek · 149 zł (bez abonamentu)" },
+            { val: "drop_249pln", label: "Sezonowy drop (bez limitu) · 249 zł" }
+          ],
+          btnSubmit: "Chcę darmową przeróbkę mojego PDF (24h)",
+          succTitle: "Zgłoszenie przyjęte!",
+          succDesc: "Odezwę się z krótką instrukcją, gdzie podesłać plik PDF. Pierwszą żywą kapsułę dostaniesz w ciągu 24 godzin.",
+          succMailto: "Wyślij plik PDF e-mailem (1 klik)",
+          footerBrand: "Kapsula · 0 cookies · RODO art. 13: kontakt wyłącznie do pilotażu PDF (kapsula@melnikov.pl)",
+          items: [
+            { id: "coat", name: "Trencz beżowy", store: "Zara", price: "399 zł", color: "#CBB69B", dead: true, ownName: "Mój oliwkowy płaszcz", ownColor: "#5D664B" },
+            { id: "blazer", name: "Marynarka wełniana", store: "Massimo Dutti", price: "699 zł", color: "#2D3135", dead: false, ownName: "Moja czarna marynarka", ownColor: "#1F2124" },
+            { id: "sweater", name: "Sweter z merynosa", store: "COS", price: "420 zł", color: "#24344D", dead: false, ownName: "Mój kremowy golf", ownColor: "#EAE3D2" },
+            { id: "shirt", name: "Koszula popelinowa", store: "Reserved", price: "159 zł", color: "#F3F0E8", dead: false, ownName: "Moja biała koszula", ownColor: "#FFFFFF" },
+            { id: "trousers", name: "Spodnie z kantem", store: "Answear", price: "299 zł", color: "#B8A58B", dead: false, ownName: "Moje ciemne jeansy", ownColor: "#2C3E57" },
+            { id: "jeans", name: "Proste jeansy", store: "Mango", price: "199 zł", color: "#355070", dead: false, ownName: "Moje czarne spodnie", ownColor: "#232528" },
+            { id: "boots", name: "Botki skórzane", store: "Kazar", price: "649 zł", color: "#232528", dead: false, ownName: "Moje mokasyny", ownColor: "#5A3D2E" },
+            { id: "bag", name: "Torba shopper", store: "Reserved", price: "179 zł", color: "#6B4C3B", dead: false, ownName: "Moja torebka", ownColor: "#3A2D28" }
+          ],
+          outfits: [
+            { title: "Zestaw 01 · Spotkanie w biurze", tags: ["biuro"], note: "Klasyczna baza + 100% aktywnych linków", ids: ["coat", "shirt", "trousers", "boots"] },
+            { title: "Zestaw 02 · Chłodny spacer", tags: ["spacer"], note: "Ciepły merynos + warstwa na deszcz", ids: ["coat", "sweater", "jeans", "boots"] },
+            { title: "Zestaw 03 · Smart casual", tags: ["biuro", "kolacja"], note: "Strukturalna marynarka na cały dzień", ids: ["blazer", "shirt", "jeans", "bag"] },
+            { title: "Zestaw 04 · Deszcz 4°C", tags: ["spacer", "biuro"], note: "Odporna warstwa i skórzane botki", ids: ["coat", "sweater", "trousers", "boots"] },
+            { title: "Zestaw 05 · Kolacja w mieście", tags: ["kolacja"], note: "Ciemna paleta z ciepłym akcentem torby", ids: ["blazer", "sweater", "trousers", "bag"] },
+            { title: "Zestaw 06 · Weekendowy luz", tags: ["spacer"], note: "Wygodne warstwy z 1 bazą", ids: ["coat", "shirt", "jeans", "bag"] }
+          ]
+        },
+        en: {
+          brandSub: "for stylists",
+          modeClient: "Client view",
+          modeStylist: "Stylist mode ✦",
+          eyebrow: "Live demo from Canva PDF import · Zero app install for clients",
+          title: "Claire Vance Studio · Autumn–Winter Capsule",
+          lead: "Your branding, your curation, and <strong>100% of your affiliate links (ShopMy / LTK / Awin)</strong>. Clients open one clean web link, and you fix sold-out products for every buyer in 1 click.",
+          itemsHeading: "Capsule pieces (8 items)",
+          utmNote: "100% of your affiliate tags & ShopMy/LTK links stay untouched",
+          outfitsHeading: "Shoppable outfits (filter by occasion & weather)",
+          filters: [
+            { id: "all", label: "All (6)" },
+            { id: "biuro", label: "Office" },
+            { id: "spacer", label: "Walk · Rain 4°C" },
+            { id: "kolacja", label: "Dinner" }
+          ],
+          bannerDeadTitle: "⚠ Sold-out link detected in your PDF: Zara Beige Trench (404)",
+          bannerDeadDesc: "420 guide buyers are hitting a dead page right now. Instead of editing Canva and emailing a new PDF, swap it live everywhere:",
+          bannerDeadBtn: "Swap for all 420 buyers (1 click) →",
+          bannerOkTitle: "✓ Updated live for all 420 buyers (0 PDF re-uploads)",
+          bannerOkDesc: "Zara Trench replaced with in-stock Massimo Dutti Trench across all 4 outfits. Your affiliate link keeps earning.",
+          bannerOkBtn: "Reset demo",
+          tipStylist: "<strong>Stylist mode:</strong> Kapsula watches your PDF links for 404/sold-out status. Click <em>“Swap for all 420 buyers”</em> to update every shared link instantly.",
+          tipClient: "<strong>Client view:</strong> Zero login, zero mandatory app download. Click <em>“Swap with my own”</em> on any piece to see how clients mix your capsule with clothes they already own.",
+          badgeDead: "Sold out · 404",
+          badgeOk: "In stock",
+          badgeUpdated: "Updated live ✓",
+          badgeMine: "Own piece",
+          storeAff: "affiliate link",
+          storeMine: "From your closet (offline)",
+          priceMine: "Owned",
+          btnSwapZara: "Swap for 420 buyers",
+          noteVerified: "Link verified · Affiliate active",
+          btnClientSwap: "Swap with my own",
+          btnClientBack: "Back to stylist pick",
+          replacementName: "Wool Trench (Replacement)",
+          replacementStore: "Massimo Dutti · Your ShopMy",
+          replacementPrice: "$189",
+          pilotEyebrow: "UK / US Founder Pilot · First PDF Free",
+          pilotTitle: "I'll turn your existing Canva PDF into a Living Capsule in 24h — free",
+          pilotNote: "Keep designing in Canva. Send one finished PDF and get a private branded link to test with clients. We are Shopify for lookbooks — never a stylist marketplace.",
+          lblContact: "Your Instagram handle or work email",
+          phContact: "@yourhandle or hello@yourdomain.com",
+          lblSegment: "How do you sell capsules?",
+          segments: [
+            { val: "2b_ebook_en", label: "Seasonal capsule PDF / e-book drops (many buyers)" },
+            { val: "2a_1on1_en", label: "1:1 bespoke client lookbooks" }
+          ],
+          lblPlan: "After the free pilot, which pricing fits your workflow best?",
+          plans: [
+            { val: "free_test", label: "Free 1-PDF test first" },
+            { val: "pack5_39usd", label: "5-client pack · $39 (no monthly fee)" },
+            { val: "drop_69usd", label: "Seasonal drop (unlimited buyers) · $69" },
+            { val: "pro_49mo", label: "Pro studio · $49 / month" }
+          ],
+          btnSubmit: "Convert my PDF free in 24h",
+          succTitle: "Request received!",
+          succDesc: "I'll reach out shortly with a private upload link for your PDF. You'll receive your live interactive capsule within 24 hours.",
+          succMailto: "Send PDF by Email (1 click)",
+          footerBrand: "Kapsula · 0 cookies · GDPR art. 13: contact used solely for your PDF pilot (kapsula@melnikov.pl)",
+          items: [
+            { id: "coat", name: "Beige Trench Coat", store: "Zara", price: "$129", color: "#CBB69B", dead: true, ownName: "My Olive Trench", ownColor: "#5D664B" },
+            { id: "blazer", name: "Tailored Wool Blazer", store: "Massimo Dutti", price: "$229", color: "#2D3135", dead: false, ownName: "My Black Blazer", ownColor: "#1F2124" },
+            { id: "sweater", name: "Merino Crewneck", store: "COS", price: "$115", color: "#24344D", dead: false, ownName: "My Cream Knit", ownColor: "#EAE3D2" },
+            { id: "shirt", name: "Poplin Oxford Shirt", store: "Arket", price: "$79", color: "#F3F0E8", dead: false, ownName: "My White Shirt", ownColor: "#FFFFFF" },
+            { id: "trousers", name: "Pleated Trousers", store: "Mango", price: "$89", color: "#B8A58B", dead: false, ownName: "My Dark Jeans", ownColor: "#2C3E57" },
+            { id: "jeans", name: "Straight Selvedge", store: "Everlane", price: "$118", color: "#355070", dead: false, ownName: "My Black Trousers", ownColor: "#232528" },
+            { id: "boots", name: "Leather Chelsea Boots", store: "Vagabond", price: "$185", color: "#232528", dead: false, ownName: "My Loafers", ownColor: "#5A3D2E" },
+            { id: "bag", name: "Structured Tote", store: "Polène", price: "$380", color: "#6B4C3B", dead: false, ownName: "My Shoulder Bag", ownColor: "#3A2D28" }
+          ],
+          outfits: [
+            { title: "Look 01 · Client Meeting", tags: ["biuro"], note: "Clean tailored base + 100% live links", ids: ["coat", "shirt", "trousers", "boots"] },
+            { title: "Look 02 · Rainy Commute", tags: ["spacer"], note: "Warm merino + weatherproof outer layer", ids: ["coat", "sweater", "jeans", "boots"] },
+            { title: "Look 03 · Smart Casual", tags: ["biuro", "kolacja"], note: "Structured blazer from desk to dinner", ids: ["blazer", "shirt", "jeans", "bag"] },
+            { title: "Look 04 · 4°C Drizzle", tags: ["spacer", "biuro"], note: "Layered warmth + leather boots", ids: ["coat", "sweater", "trousers", "boots"] },
+            { title: "Look 05 · Evening Dinner", tags: ["kolacja"], note: "Dark monochrome with cognac accent", ids: ["blazer", "sweater", "trousers", "bag"] },
+            { title: "Look 06 · Weekend Errands", tags: ["spacer"], note: "Effortless capsule rotation", ids: ["coat", "shirt", "jeans", "bag"] }
+          ]
         }
-        if (clientSwappedIds[it.id]) {
-          return {
-            name: it.ownName,
-            store: "Z Twojej szafy (offline)",
-            price: "Już masz",
-            color: it.ownColor,
-            status: "Twoja rzecz",
-            statusClass: "mine",
-            cardClass: "swapped"
-          };
-        }
-        return {
-          name: it.name,
-          store: it.store + " · link afiliacyjny",
-          price: it.price,
-          color: it.color,
-          status: it.dead ? "Wyprzedany · 404" : "Dostępny",
-          statusClass: it.dead ? "dead" : "",
-          cardClass: it.dead ? "sold-out" : ""
-        };
+      };
+
+      function renderStaticCopy() {
+        var c = COPY[lang];
+        document.documentElement.setAttribute("lang", lang);
+        document.querySelectorAll("[data-demo-lang]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-demo-lang") === lang);
+        });
+        document.getElementById("brand-sub").textContent = c.brandSub;
+        document.getElementById("btn-mode-client").textContent = c.modeClient;
+        document.getElementById("btn-mode-stylist").textContent = c.modeStylist;
+        document.getElementById("demo-eyebrow").textContent = c.eyebrow;
+        document.getElementById("demo-title").textContent = c.title;
+        document.getElementById("demo-lead").innerHTML = c.lead;
+        document.getElementById("items-heading").textContent = c.itemsHeading;
+        document.getElementById("utm-note").textContent = c.utmNote;
+        document.getElementById("outfits-heading").textContent = c.outfitsHeading;
+        document.getElementById("pilot-eyebrow").textContent = c.pilotEyebrow;
+        document.getElementById("pilot-title").textContent = c.pilotTitle;
+        document.getElementById("pilot-note").textContent = c.pilotNote;
+        document.getElementById("lbl-contact").textContent = c.lblContact;
+        document.getElementById("stylist_contact").setAttribute("placeholder", c.phContact);
+        document.getElementById("lbl-segment").textContent = c.lblSegment;
+        document.getElementById("lbl-plan").textContent = c.lblPlan;
+        document.getElementById("btn-pilot-submit").textContent = c.btnSubmit;
+        document.getElementById("succ-title").textContent = c.succTitle;
+        document.getElementById("succ-desc").textContent = c.succDesc;
+        document.getElementById("succ-mailto").textContent = c.succMailto;
+        document.getElementById("footer-brand").textContent = c.footerBrand;
+
+        document.getElementById("segment-pills").innerHTML = c.segments.map(function (s, i) {
+          return '<label class="pill-choice"><input type="radio" name="segment" value="' + s.val + '"' + (i === 0 ? " checked" : "") + ' /><span>' + s.label + '</span></label>';
+        }).join("");
+
+        document.getElementById("plan-pills").innerHTML = c.plans.map(function (p, i) {
+          return '<label class="pill-choice"><input type="radio" name="plan" value="' + p.val + '"' + (i === 0 ? " checked" : "") + ' /><span>' + p.label + '</span></label>';
+        }).join("");
+
+        document.getElementById("occasion-filters").innerHTML = c.filters.map(function (f) {
+          return '<button type="button" class="filter-chip ' + (activeFilter === f.id ? "active" : "") + '" data-filter="' + f.id + '">' + f.label + '</button>';
+        }).join("");
       }
 
-      function render() {
+      function getItemDisplay(it) {
+        var c = COPY[lang];
+        if (it.id === "coat" && zaraReplaced) {
+          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", status: c.badgeUpdated, statusClass: "", cardClass: "swapped" };
+        }
+        if (clientSwappedIds[it.id]) {
+          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, status: c.badgeMine, statusClass: "mine", cardClass: "swapped" };
+        }
+        return { name: it.name, store: it.store + " · " + c.storeAff, price: it.price, color: it.color, status: it.dead ? c.badgeDead : c.badgeOk, statusClass: it.dead ? "dead" : "", cardClass: it.dead ? "sold-out" : "" };
+      }
+
+      function renderDynamic() {
+        var c = COPY[lang];
         var grid = document.getElementById("items-grid");
-        grid.innerHTML = items.map(function (it) {
+        grid.innerHTML = c.items.map(function (it) {
           var d = getItemDisplay(it);
           var actionBtn = mode === "stylist"
             ? (it.id === "coat" && !zaraReplaced
-                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;font-size:12px;" data-action="swap-zara">Podmień u 420 klientek</button>'
-                : '<span class="note" style="font-size:12px;">Link zweryfikowany · UTM aktywny</span>')
+                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;font-size:12px;" data-action="swap-zara">' + c.btnSwapZara + '</button>'
+                : '<span class="note" style="font-size:12px;">' + c.noteVerified + '</span>')
             : '<button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
-                (clientSwappedIds[it.id] ? "Wróć do produktu ze sklepu" : "Podstaw swoją rzecz") +
+                (clientSwappedIds[it.id] ? c.btnClientBack : c.btnClientSwap) +
               '</button>';
 
           return (
@@ -209,13 +343,12 @@
           );
         }).join("");
 
-        var outfitGrid = document.getElementById("outfit-grid");
-        var visible = outfits.filter(function (o) {
+        var visible = c.outfits.filter(function (o) {
           return activeFilter === "all" || o.tags.indexOf(activeFilter) !== -1;
         });
-        outfitGrid.innerHTML = visible.map(function (o) {
+        document.getElementById("outfit-grid").innerHTML = visible.map(function (o) {
           var tiles = o.ids.map(function (id) {
-            var it = items.find(function (x) { return x.id === id; });
+            var it = c.items.find(function (x) { return x.id === id; });
             var d = getItemDisplay(it);
             return '<div class="mini-tile" style="border-bottom:4px solid ' + d.color + ';">' + d.name.split(" ")[0] + '</div>';
           }).join("");
@@ -234,27 +367,25 @@
         var bBtn = document.getElementById("swap-zara-btn");
         if (zaraReplaced) {
           banner.classList.add("resolved");
-          bTitle.textContent = "✓ Zaktualizowano u 420 klientek na żywo (0 ponownych wysyłek PDF)";
-          bDesc.textContent = "Trencz Zara został podmieniony na dostępny Trencz Massimo Dutti we wszystkich 4 zestawach. Twój link afiliacyjny zarabia dalej.";
-          bBtn.textContent = "Cofnij demo";
+          bTitle.textContent = c.bannerOkTitle;
+          bDesc.textContent = c.bannerOkDesc;
+          bBtn.textContent = c.bannerOkBtn;
           bBtn.className = "btn btn-outline";
         } else {
           banner.classList.remove("resolved");
-          bTitle.textContent = "⚠ Wykryto wyprzedany produkt w Twoim PDF: Trencz beżowy Zara (404)";
-          bDesc.textContent = "420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:";
-          bBtn.textContent = "Podmień u 420 klientek (1 klik) →";
+          bTitle.textContent = c.bannerDeadTitle;
+          bDesc.textContent = c.bannerDeadDesc;
+          bBtn.textContent = c.bannerDeadBtn;
           bBtn.className = "btn btn-accent";
         }
 
-        document.getElementById("mode-tip").innerHTML = mode === "stylist"
-          ? '<strong>Tryb stylistki:</strong> monitorujemy linki w Twoim PDF. Kliknij <em>„Podmień u 420 klientek”</em>, a zmiana natychmiast pojawi się w każdym udostępnionym linku.'
-          : '<strong>Widok klientki:</strong> klientka nie musi zakładać konta ani instalować aplikacji. Kliknij <em>„Podstaw swoją rzecz”</em>, aby przymierzyć własne ubrania do Twojej kapsuły.';
+        document.getElementById("mode-tip").innerHTML = mode === "stylist" ? c.tipStylist : c.tipClient;
       }
 
       document.getElementById("swap-zara-btn").addEventListener("click", function () {
         zaraReplaced = !zaraReplaced;
-        if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: zaraReplaced });
-        render();
+        if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: zaraReplaced, lang: lang });
+        renderDynamic();
       });
 
       document.getElementById("items-grid").addEventListener("click", function (e) {
@@ -263,13 +394,13 @@
         var act = btn.getAttribute("data-action");
         if (act === "swap-zara") {
           zaraReplaced = true;
-          if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: true });
-          render();
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: true, lang: lang });
+          renderDynamic();
         } else if (act === "client-swap") {
           var id = btn.getAttribute("data-id");
           clientSwappedIds[id] = !clientSwappedIds[id];
-          if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id] });
-          render();
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id], lang: lang });
+          renderDynamic();
         }
       });
 
@@ -277,20 +408,30 @@
         b.addEventListener("click", function () {
           mode = b.getAttribute("data-mode");
           document.querySelectorAll(".mode-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
-          if (window.KapsulaTrack) window.KapsulaTrack("demo_mode_switch", { mode: mode });
-          render();
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_mode_switch", { mode: mode, lang: lang });
+          renderDynamic();
         });
       });
 
-      document.querySelectorAll("#occasion-filters .filter-chip").forEach(function (c) {
-        c.addEventListener("click", function () {
-          activeFilter = c.getAttribute("data-filter");
-          document.querySelectorAll("#occasion-filters .filter-chip").forEach(function (x) { x.classList.toggle("active", x === c); });
-          render();
+      document.getElementById("occasion-filters").addEventListener("click", function (e) {
+        var cBtn = e.target.closest(".filter-chip");
+        if (!cBtn) return;
+        activeFilter = cBtn.getAttribute("data-filter");
+        document.querySelectorAll("#occasion-filters .filter-chip").forEach(function (x) { x.classList.toggle("active", x === cBtn); });
+        renderDynamic();
+      });
+
+      document.querySelectorAll("[data-demo-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          lang = b.getAttribute("data-demo-lang");
+          if (window.KapsulaTrack) window.KapsulaTrack("lang_toggle", { next_lang: lang });
+          renderStaticCopy();
+          renderDynamic();
         });
       });
 
-      render();
+      renderStaticCopy();
+      renderDynamic();
     })();
   </script>
 </body>
