@@ -95,7 +95,7 @@
       if (box) {
         var mailLink = box.querySelector("[data-mailto-fallback]");
         if (mailLink) {
-          var subject = encodeURIComponent("Kapsula (" + getArm() + ") — " + (data.email || "lead"));
+          var subject = encodeURIComponent("CapsuleFolio (" + getArm() + ") — " + (data.email || "lead"));
           var body = encodeURIComponent(JSON.stringify(data, null, 2));
           mailLink.setAttribute("href", "mailto:" + (cfg.fallbackEmail || "kapsula@melnikov.pl") + "?subject=" + subject + "&body=" + body);
           if (cfg.endpointUrl) {

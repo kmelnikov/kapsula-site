@@ -3,67 +3,125 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kapsula — Calm Offline Capsule Wardrobe</title>
+  <title>CapsuleFolio — Calm Offline Capsule Wardrobe &amp; Living Lookbooks</title>
+  <meta name="description" content="Private, offline-first capsule wardrobe app for Android & iOS, plus interactive Living Lookbooks for personal stylists and seasonal capsule PDF creators." />
   <link rel="stylesheet" href="./shared/styles.css" />
 </head>
 <body data-arm="hub">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./"><span class="brand-dot"></span>Kapsula</a>
+      <a class="brand" href="./"><span class="brand-dot"></span>CapsuleFolio</a>
       <div class="nav-actions">
-        <a class="btn btn-outline" href="./demo/">Stylists Demo (PL / EN)</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="pl">PL</button>
+        </div>
+        <a class="btn btn-outline" href="./demo/" data-track-cta="nav_stylists"
+           data-en="For Stylists (Demo)" data-pl="Dla stylistek (Demo)">For Stylists (Demo)</a>
+        <a class="btn btn-primary" href="./closet/" data-track-cta="nav_beta"
+           data-en="Join Beta" data-pl="Dołącz do bety">Join Beta</a>
       </div>
     </header>
 
-    <section class="section">
-      <span class="eyebrow">Private · Offline · Rust Core</span>
-      <h1>Your wardrobe, without noise or cloud uploads.</h1>
-      <p class="lead">
-        Choose the experience you want to test — 100% on-device photo recognition, weather-aware outfits, and interactive lookbooks.
-      </p>
+    <section class="hero">
+      <div>
+        <span class="eyebrow" data-en="Offline-First · Android &amp; iOS · Rust Core" data-pl="100% Offline · Android i iOS · Silnik Rust">Offline-First · Android &amp; iOS · Rust Core</span>
+        <h1 data-en="Your calm capsule wardrobe — and living lookbooks that never expire."
+            data-pl="Spokojna szafa kapsułowa offline — i żywe lookbooki zamiast statycznych PDF.">Your calm capsule wardrobe — and living lookbooks that never expire.</h1>
+        <p class="lead"
+           data-en="CapsuleFolio combines a private on-device outfit engine (zero cloud photo uploads, zero social feeds) with interactive web lookbooks for personal stylists and seasonal guide creators."
+           data-pl="CapsuleFolio łączy prywatną aplikację szafy na telefonie (zero wysyłania zdjęć do chmury, zero reklam) z interaktywnymi lookbookami webowymi dla stylistek i autorek sezonowych e-booków PDF.">
+          CapsuleFolio combines a private on-device outfit engine (zero cloud photo uploads, zero social feeds) with interactive web lookbooks for personal stylists and seasonal guide creators.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+          <a class="btn btn-primary" href="./closet/" data-track-cta="hero_personal"
+             data-en="Explore Personal App →" data-pl="Aplikacja prywatna →">Explore Personal App →</a>
+          <a class="btn btn-accent" href="./demo/?lang=en" data-track-cta="hero_stylists"
+             data-en="Try Stylist PDF Demo →" data-pl="Demo dla stylistek (PDF) →">Try Stylist PDF Demo →</a>
+        </div>
+
+        <ul class="proof-list">
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="100% private on-device photo recognition — your clothes stay on your phone."
+                  data-pl="Rozpoznawanie ubrań lokalnie na telefonie — żadne zdjęcie nie trafia do chmury.">100% private on-device photo recognition — your clothes stay on your phone.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Weather-aware flat-lay outfits computed locally by a shared Rust engine."
+                  data-pl="Gotowe kolaże zestawów pod pogodę i rotację liczone lokalnie w silniku Rust.">Weather-aware flat-lay outfits computed locally by a shared Rust engine.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Stylist Living Lookbooks: import a Canva PDF, fix sold-out links for all buyers in 1 click."
+                  data-pl="Żywe lookbooki dla stylistek: import PDF z Canvy i podmiana wyprzedanych linków w 1 klik.">Stylist Living Lookbooks: import a Canva PDF, fix sold-out links for all buyers in 1 click.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <img src="./assets/today_light.png" alt="CapsuleFolio daily flat-lay lookbook" />
+        </div>
+        <div class="phone-frame secondary">
+          <img src="./assets/wardrobe_grid.png" alt="CapsuleFolio visual wardrobe grid" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px;">
+      <span class="eyebrow" data-en="Choose your workflow" data-pl="Wybierz swój scenariusz">Choose your workflow</span>
+      <h2 data-en="Built for real mornings, carry-on trips, and working stylists"
+          data-pl="Stworzone pod poranki, bagaż podręczny i pracę stylistek">Built for real mornings, carry-on trips, and working stylists</h2>
 
       <div class="hub-grid">
         <a class="card hub-card" href="./closet/">
           <div>
-            <span class="eyebrow">Android &amp; iOS Closet</span>
-            <h3>Private Offline Closet</h3>
-            <p class="note">The calm offline closet for Android &amp; iOS. No social feed, no cloud uploads.</p>
+            <span class="eyebrow" data-en="Personal · Android &amp; iOS" data-pl="Prywatna szafa · Android i iOS">Personal · Android &amp; iOS</span>
+            <h3 data-en="Private Offline Closet" data-pl="Prywatna szafa offline">Private Offline Closet</h3>
+            <p class="note" data-en="Catalog your real clothes in 2 taps. Zero TikTok feeds, zero cloud lock-in."
+               data-pl="Dodaj ubrania w 2 kliknięcia. Bez social feedu, reklam i chmury.">Catalog your real clothes in 2 taps. Zero TikTok feeds, zero cloud lock-in.</p>
           </div>
-          <span class="btn btn-outline">Open /closet →</span>
+          <span class="btn btn-outline" data-en="Open /closet →" data-pl="Otwórz /closet →">Open /closet →</span>
         </a>
 
         <a class="card hub-card" href="./morning/">
           <div>
-            <span class="eyebrow">Morning Routine</span>
-            <h3>Start With 5 Pieces</h3>
-            <p class="note">One weather-matched outfit in 3 seconds. Zero closet paralysis.</p>
+            <span class="eyebrow" data-en="3-Second Pick" data-pl="Wybór w 3 sekundy">3-Second Pick</span>
+            <h3 data-en="Start With 5 Pieces" data-pl="Zacznij od 5 rzeczy">Start With 5 Pieces</h3>
+            <p class="note" data-en="One weather-matched outfit above the fold every morning. Zero closet paralysis."
+               data-pl="Jeden gotowy zestaw pod pogodę codziennie rano bez zmęczenia decyzjami.">One weather-matched outfit above the fold every morning. Zero closet paralysis.</p>
           </div>
-          <span class="btn btn-outline">Open /morning →</span>
+          <span class="btn btn-outline" data-en="Open /morning →" data-pl="Otwórz /morning →">Open /morning →</span>
         </a>
 
         <a class="card hub-card" href="./trip/">
           <div>
-            <span class="eyebrow">Carry-On Capsule</span>
-            <h3>9 Pieces → 14 Outfits</h3>
-            <p class="note">Visual flat-lay travel capsules offline in airplane mode. Skip €60 bag fees.</p>
+            <span class="eyebrow" data-en="One-Bag Travel" data-pl="Bagaż podręczny">One-Bag Travel</span>
+            <h3 data-en="9 Pieces → 14 Outfits" data-pl="9 rzeczy → 14 zestawów">9 Pieces → 14 Outfits</h3>
+            <p class="note" data-en="Visual flat-lay carry-on capsules offline in airplane mode. Skip €60 bag fees."
+               data-pl="Wizualne kapsuły podróżne w trybie samolotowym — bez dopłat za bagaż.">Visual flat-lay carry-on capsules offline in airplane mode. Skip €60 bag fees.</p>
           </div>
-          <span class="btn btn-outline">Open /trip →</span>
+          <span class="btn btn-outline" data-en="Open /trip →" data-pl="Otwórz /trip →">Open /trip →</span>
         </a>
 
         <a class="card hub-card" href="./demo/">
           <div>
-            <span class="eyebrow cognac">Stylists · PL &amp; EN</span>
-            <h3>Living Capsule from PDF</h3>
-            <p class="note">Interactive lookbook instead of static Canva PDFs. 1-click sold-out link swap (PL &amp; EN).</p>
+            <span class="eyebrow cognac" data-en="For Stylists · PL &amp; EN" data-pl="Dla stylistek · PL i EN">For Stylists · PL &amp; EN</span>
+            <h3 data-en="Living Lookbook from PDF" data-pl="Żywa Kapsuła z PDF">Living Lookbook from PDF</h3>
+            <p class="note" data-en="Turn static Canva capsule PDFs into live web lookbooks. Fix sold-out links for every buyer in 1 click."
+               data-pl="Zamień statyczny PDF z Canvy w żywą kapsułę. Podmiana wyprzedanej rzeczy u wszystkich klientek w 1 klik.">Turn static Canva capsule PDFs into live web lookbooks. Fix sold-out links for every buyer in 1 click.</p>
           </div>
-          <span class="btn btn-accent">Open /demo →</span>
+          <span class="btn btn-accent" data-en="Open Interactive Demo →" data-pl="Otwórz interaktywne demo →">Open Interactive Demo →</span>
         </a>
       </div>
     </section>
 
     <footer class="footer">
-      <span>Kapsula · Built in Warsaw · 0 cookies · GDPR/RODO art. 13: email used only for beta invite (kapsula@melnikov.pl)</span>
-      <span>Contact: kapsula@melnikov.pl</span>
+      <span data-en="CapsuleFolio · Built in Warsaw · 0 cookies · GDPR art. 13: email used only for beta or pilot contact (kapsula@melnikov.pl)"
+            data-pl="CapsuleFolio · Tworzone w Warszawie · 0 cookies · RODO art. 13: kontakt wyłącznie do bety lub pilotażu (kapsula@melnikov.pl)">CapsuleFolio · Built in Warsaw · 0 cookies · GDPR art. 13: email used only for beta or pilot contact (kapsula@melnikov.pl)</span>
+      <span>kapsula@melnikov.pl</span>
     </footer>
   </div>
 
