@@ -1,0 +1,124 @@
+// Cookieless 1st-party validation telemetry (0 cookies, 0 localStorage, 0 3P pixels — pure RAM ephemeral session ID).
+(function () {
+  var cfg = window.KAPSULA_CONFIG || { endpointUrl: "", fallbackEmail: "kapsula@melnikov.pl" };
+  var sessionId = (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  var params = new URLSearchParams(window.location.search);
+
+  function getArm() {
+    var el = document.body;
+    return (el && el.getAttribute("data-arm")) || "hub";
+  }
+
+  function getLang() {
+    return document.documentElement.getAttribute("lang") || "en";
+  }
+
+  function track(eventName, extra) {
+    var payload = Object.assign(
+      {
+        ts: new Date().toISOString(),
+        event: eventName,
+        arm: getArm(),
+        lang: getLang(),
+        session_id: sessionId,
+        utm_source: (params.get("utm_source") || "").slice(0, 80),
+        utm_medium: (params.get("utm_medium") || "").slice(0, 80),
+        utm_campaign: (params.get("utm_campaign") || "").slice(0, 80),
+        referrer: (document.referrer || "").slice(0, 160)
+      },
+      extra || {}
+    );
+
+    if (cfg.endpointUrl) {
+      try {
+        fetch(cfg.endpointUrl, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    return payload;
+  }
+
+  function setupLanguageToggle() {
+    var btns = document.querySelectorAll("[data-set-lang]");
+    if (!btns.length) return;
+
+    function applyLang(lang) {
+      document.documentElement.setAttribute("lang", lang);
+      btns.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-set-lang") === lang);
+      });
+      document.querySelectorAll("[data-en][data-pl]").forEach(function (node) {
+        var val = node.getAttribute("data-" + lang);
+        if (val !== null) {
+          if (node.tagName === "INPUT" && node.hasAttribute("placeholder")) {
+            node.setAttribute("placeholder", val);
+          } else {
+            node.textContent = val;
+          }
+        }
+      });
+    }
+
+    var initial = params.get("lang") === "pl" ? "pl" : document.documentElement.getAttribute("lang") || "en";
+    applyLang(initial);
+
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var next = b.getAttribute("data-set-lang");
+        applyLang(next);
+        track("lang_toggle", { next_lang: next });
+      });
+    });
+  }
+
+  function setupSignupForm() {
+    var form = document.querySelector("form[data-kapsula-form]");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var data = {};
+      fd.forEach(function (v, k) { data[k] = String(v).trim(); });
+
+      var formKind = form.getAttribute("data-kapsula-form") || "signup_submit";
+      track(formKind, data);
+
+      var box = document.getElementById("form-success");
+      if (box) {
+        var mailLink = box.querySelector("[data-mailto-fallback]");
+        if (mailLink) {
+          var subject = encodeURIComponent("Kapsula (" + getArm() + ") — " + (data.email || "lead"));
+          var body = encodeURIComponent(JSON.stringify(data, null, 2));
+          mailLink.setAttribute("href", "mailto:" + (cfg.fallbackEmail || "kapsula@melnikov.pl") + "?subject=" + subject + "&body=" + body);
+          if (cfg.endpointUrl) {
+            mailLink.style.display = "none";
+          }
+        }
+        box.classList.add("visible");
+        form.style.display = "none";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setupLanguageToggle();
+    setupSignupForm();
+    track("page_view");
+
+    document.querySelectorAll("[data-track-cta]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        track("cta_click", { cta_id: el.getAttribute("data-track-cta") });
+      });
+    });
+  });
+
+  window.KapsulaTrack = track;
+})();

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapsula · Żywa Kapsuła zamiast martwego PDF (Demo dla stylistek)</title>
+  <meta name="description" content="Interaktywne demo dla stylistek i autorek e-booków kapsułowych: podmień wyprzedany link z Zary u wszystkich klientek jednym kliknięciem." />
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body data-arm="demo">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span>Kapsula <span style="font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:600;">dla stylistek</span></a>
+      <div class="nav-actions">
+        <div class="mode-bar" role="tablist" aria-label="Tryb podglądu">
+          <button type="button" class="mode-btn active" data-mode="client">Tryb klientki</button>
+          <button type="button" class="mode-btn stylist" data-mode="stylist">Tryb stylistki ✦</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" style="padding-bottom:18px;">
+      <span class="eyebrow cognac">Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji</span>
+      <h1>Studio Anna Kowalska · Kapsuła Jesień–Zima</h1>
+      <p class="lead" style="margin-bottom:14px;">
+        Twoje logo, Twoja estetyka i <strong>100% Twoich linków afiliacyjnych</strong>. Klientka otwiera zwykły link w przeglądarce, a Ty naprawiasz wyprzedane linki u wszystkich kupujących naraz.
+      </p>
+
+      <!-- Live Dead-Link Alert (Interactive Killer Feature!) -->
+      <div id="dead-link-banner" class="alert-banner">
+        <div>
+          <strong id="banner-title">⚠ Wykryto wyprzedany produkt w Twoim PDF: Trencz beżowy Zara (404)</strong>
+          <p id="banner-desc" class="note" style="color:inherit;margin-top:4px;">
+            420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:
+          </p>
+        </div>
+        <button id="swap-zara-btn" type="button" class="btn btn-accent">
+          Podmień u 420 klientek (1 klik) →
+        </button>
+      </div>
+
+      <!-- Stylist vs Client Context Tip -->
+      <div class="card" style="padding:14px 18px;margin-bottom:20px;background:var(--surface-alt);">
+        <p id="mode-tip" class="note" style="color:var(--ink);">
+          <strong>Widok klientki:</strong> kliknij <em>„Podstaw swoją rzecz”</em> na dowolnym ubraniu poniżej, aby zobaczyć jak klientka łączy Twoją kapsułę z ubraniami, które już ma w szafie. Przełącz na <strong>Tryb stylistki</strong> u góry, aby przetestować aktualizację linku.
+        </p>
+      </div>
+
+      <!-- Items Grid -->
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+        <h2>Elementy kapsuły (8 szt.)</h2>
+        <span class="note">Wszystkie linki zachowują Twój kod afiliacyjny (UTM / Awin / ShopMy)</span>
+      </div>
+      <div id="items-grid" class="items-grid"></div>
+    </section>
+
+    <!-- Interactive Outfits Filterable by Occasion & Weather -->
+    <section class="section" style="padding-top:10px;">
+      <h2>Gotowe zestawy (filtruj okazją i pogodą)</h2>
+      <div class="chip-row" id="occasion-filters">
+        <button type="button" class="filter-chip active" data-filter="all">Wszystkie (6)</button>
+        <button type="button" class="filter-chip" data-filter="biuro">Biuro</button>
+        <button type="button" class="filter-chip" data-filter="spacer">Spacer · Deszcz 4°C</button>
+        <button type="button" class="filter-chip" data-filter="kolacja">Kolacja</button>
+      </div>
+      <div id="outfit-grid" class="outfit-grid"></div>
+    </section>
+
+    <!-- Pilot CTA Form -->
+    <section class="section" id="pilot-form">
+      <div class="card">
+        <span class="eyebrow">Pilotaż w Warszawie / Polsce · Pierwszy PDF gratis</span>
+        <h2>Przerobię Twój gotowy PDF z Canvy na taką żywą kapsułę w 24h</h2>
+        <p class="note" style="margin-bottom:14px;">
+          Zostajesz przy Canvie do projektowania. Wysyłasz gotowy plik PDF, a dostajesz prywatny interaktywny link do przetestowania z klientkami. Zero marketplace'u i zero konkurencji innych stylistek.
+        </p>
+
+        <form class="form-grid" data-kapsula-form="pilot_request">
+          <div class="field">
+            <label class="field-title" for="stylist_contact">Twój Instagram lub e-mail</label>
+            <input class="input" id="stylist_contact" name="email" type="text" required placeholder="@twojprofil lub kontakt@twojadomena.pl" />
+          </div>
+
+          <div class="field">
+            <label class="field-title">Jak sprzedajesz kapsuły?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="segment" value="2b_ebook" checked /><span>E-book / PDF sezonowy (wielu kupujących)</span></label>
+              <label class="pill-choice"><input type="radio" name="segment" value="2a_1on1" /><span>Indywidualne lookbooki 1:1 dla klientek</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-title">Który pakiet po darmowym teście byłby dla Ciebie najwygodniejszy?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="plan" value="free_test" checked /><span>Najpierw darmowy test 1 PDF</span></label>
+              <label class="pill-choice"><input type="radio" name="plan" value="pack5_149pln" /><span>Pakiet 5 klientek · 149 zł (bez abonamentu)</span></label>
+              <label class="pill-choice"><input type="radio" name="plan" value="drop_249pln" /><span>Sezonowy drop (bez limitu klientek) · 249 zł</span></label>
+            </div>
+          </div>
+
+          <button class="btn btn-accent btn-block" type="submit" data-track-cta="pilot_submit">
+            Chcę darmową przeróbkę mojego PDF (24h)
+          </button>
+        </form>
+
+        <div id="form-success" class="success-box">
+          <strong>Zgłoszenie przyjęte!</strong>
+          <p style="margin:8px 0 12px;">
+            Odezwę się z krótką instrukcją, gdzie podesłać plik PDF. Pierwszą żywą kapsułę dostaniesz w ciągu 24 godzin.
+          </p>
+          <a class="btn btn-outline" data-mailto-fallback href="mailto:kapsula@melnikov.pl">Wyślij plik PDF e-mailem (1 klik)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Kapsula · Shopify dla lookbooków kapsułowych</span>
+      <span>Kontakt: dev@melnikov.pl · kapsula@melnikov.pl</span>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/tracker.js"></script>
+  <script>
+    (function () {
+      var mode = "client";
+      var zaraReplaced = false;
+      var activeFilter = "all";
+      var clientSwappedIds = {};
+
+      var items = [
+        { id: "coat", name: "Trencz beżowy", store: "Zara", price: "399 zł", color: "#CBB69B", dead: true, ownName: "Mój oliwkowy płaszcz", ownColor: "#5D664B" },
+        { id: "blazer", name: "Marynarka wełniana", store: "Massimo Dutti", price: "699 zł", color: "#2D3135", dead: false, ownName: "Moja czarna marynarka", ownColor: "#1F2124" },
+        { id: "sweater", name: "Sweter z merynosa", store: "COS", price: "420 zł", color: "#24344D", dead: false, ownName: "Mój kremowy golf", ownColor: "#EAE3D2" },
+        { id: "shirt", name: "Koszula popelinowa", store: "Reserved", price: "159 zł", color: "#F3F0E8", dead: false, ownName: "Moja biała koszula", ownColor: "#FFFFFF" },
+        { id: "trousers", name: "Spodnie z kantem", store: "Answear", price: "299 zł", color: "#B8A58B", dead: false, ownName: "Moje ciemne jeansy", ownColor: "#2C3E57" },
+        { id: "jeans", name: "Proste jeansy", store: "Mango", price: "199 zł", color: "#355070", dead: false, ownName: "Moje czarne spodnie", ownColor: "#232528" },
+        { id: "boots", name: "Botki skórzane", store: "Kazar", price: "649 zł", color: "#232528", dead: false, ownName: "Moje mokasyny", ownColor: "#5A3D2E" },
+        { id: "bag", name: "Torba shopper", store: "Reserved", price: "179 zł", color: "#6B4C3B", dead: false, ownName: "Moja torebka na ramię", ownColor: "#3A2D28" }
+      ];
+
+      var outfits = [
+        { id: 1, title: "Zestaw 01 · Spotkanie w biurze", tags: ["biuro"], note: "Klasyczna baza + 100% linków aktywnych", ids: ["coat", "shirt", "trousers", "boots"] },
+        { id: 2, title: "Zestaw 02 · Chłodny spacer", tags: ["spacer"], note: "Ciepły merynos + warstwa przeciwdeszczowa", ids: ["coat", "sweater", "jeans", "boots"] },
+        { id: 3, title: "Zestaw 03 · Smart casual", tags: ["biuro", "kolacja"], note: "Strukturalna marynarka na cały dzień", ids: ["blazer", "shirt", "jeans", "bag"] },
+        { id: 4, title: "Zestaw 04 · Deszczowy dzień 4°C", tags: ["spacer", "biuro"], note: "Odporna warstwa wierzchnia i skórzane botki", ids: ["coat", "sweater", "trousers", "boots"] },
+        { id: 5, title: "Zestaw 05 · Kolacja w mieście", tags: ["kolacja"], note: "Ciemna paleta z ciepłym akcentem torby", ids: ["blazer", "sweater", "trousers", "bag"] },
+        { id: 6, title: "Zestaw 06 · Weekendowy luz", tags: ["spacer"], note: "Wygodne warstwy z 1 kolorem bazowym", ids: ["coat", "shirt", "jeans", "bag"] }
+      ];
+
+      function getItemDisplay(it) {
+        if (it.id === "coat" && zaraReplaced) {
+          return {
+            name: "Trencz wełniany (zamiennik)",
+            store: "Massimo Dutti · Twój UTM",
+            price: "549 zł",
+            color: "#BDA487",
+            status: "Zaktualizowano ✓",
+            statusClass: "",
+            cardClass: "swapped"
+          };
+        }
+        if (clientSwappedIds[it.id]) {
+          return {
+            name: it.ownName,
+            store: "Z Twojej szafy (offline)",
+            price: "Już masz",
+            color: it.ownColor,
+            status: "Twoja rzecz",
+            statusClass: "mine",
+            cardClass: "swapped"
+          };
+        }
+        return {
+          name: it.name,
+          store: it.store + " · link afiliacyjny",
+          price: it.price,
+          color: it.color,
+          status: it.dead ? "Wyprzedany · 404" : "Dostępny",
+          statusClass: it.dead ? "dead" : "",
+          cardClass: it.dead ? "sold-out" : ""
+        };
+      }
+
+      function render() {
+        var grid = document.getElementById("items-grid");
+        grid.innerHTML = items.map(function (it) {
+          var d = getItemDisplay(it);
+          var actionBtn = mode === "stylist"
+            ? (it.id === "coat" && !zaraReplaced
+                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;font-size:12px;" data-action="swap-zara">Podmień u 420 klientek</button>'
+                : '<span class="note" style="font-size:12px;">Link zweryfikowany · UTM aktywny</span>')
+            : '<button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
+                (clientSwappedIds[it.id] ? "Wróć do produktu ze sklepu" : "Podstaw swoją rzecz") +
+              '</button>';
+
+          return (
+            '<div class="garment-card ' + d.cardClass + '">' +
+              '<div class="garment-art">' +
+                '<span class="status-badge ' + d.statusClass + '">' + d.status + '</span>' +
+                '<span class="swatch-circle" style="background:' + d.color + ';"></span>' +
+              '</div>' +
+              '<div>' +
+                '<div style="font-weight:600;font-size:14px;">' + d.name + '</div>' +
+                '<div class="note" style="font-size:12px;">' + d.store + ' · ' + d.price + '</div>' +
+              '</div>' +
+              actionBtn +
+            '</div>'
+          );
+        }).join("");
+
+        var outfitGrid = document.getElementById("outfit-grid");
+        var visible = outfits.filter(function (o) {
+          return activeFilter === "all" || o.tags.indexOf(activeFilter) !== -1;
+        });
+        outfitGrid.innerHTML = visible.map(function (o) {
+          var tiles = o.ids.map(function (id) {
+            var it = items.find(function (x) { return x.id === id; });
+            var d = getItemDisplay(it);
+            return '<div class="mini-tile" style="border-bottom:4px solid ' + d.color + ';">' + d.name.split(" ")[0] + '</div>';
+          }).join("");
+          return (
+            '<div class="outfit-card">' +
+              '<div style="font-family:var(--font-serif);font-size:18px;">' + o.title + '</div>' +
+              '<div class="outfit-swatches">' + tiles + '</div>' +
+              '<div class="note">' + o.note + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var banner = document.getElementById("dead-link-banner");
+        var bTitle = document.getElementById("banner-title");
+        var bDesc = document.getElementById("banner-desc");
+        var bBtn = document.getElementById("swap-zara-btn");
+        if (zaraReplaced) {
+          banner.classList.add("resolved");
+          bTitle.textContent = "✓ Zaktualizowano u 420 klientek na żywo (0 ponownych wysyłek PDF)";
+          bDesc.textContent = "Trencz Zara został podmieniony na dostępny Trencz Massimo Dutti we wszystkich 4 zestawach. Twój link afiliacyjny zarabia dalej.";
+          bBtn.textContent = "Cofnij demo";
+          bBtn.className = "btn btn-outline";
+        } else {
+          banner.classList.remove("resolved");
+          bTitle.textContent = "⚠ Wykryto wyprzedany produkt w Twoim PDF: Trencz beżowy Zara (404)";
+          bDesc.textContent = "420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:";
+          bBtn.textContent = "Podmień u 420 klientek (1 klik) →";
+          bBtn.className = "btn btn-accent";
+        }
+
+        document.getElementById("mode-tip").innerHTML = mode === "stylist"
+          ? '<strong>Tryb stylistki:</strong> monitorujemy linki w Twoim PDF. Kliknij <em>„Podmień u 420 klientek”</em>, a zmiana natychmiast pojawi się w każdym udostępnionym linku.'
+          : '<strong>Widok klientki:</strong> klientka nie musi zakładać konta ani instalować aplikacji. Kliknij <em>„Podstaw swoją rzecz”</em>, aby przymierzyć własne ubrania do Twojej kapsuły.';
+      }
+
+      document.getElementById("swap-zara-btn").addEventListener("click", function () {
+        zaraReplaced = !zaraReplaced;
+        if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: zaraReplaced });
+        render();
+      });
+
+      document.getElementById("items-grid").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-action");
+        if (act === "swap-zara") {
+          zaraReplaced = true;
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: true });
+          render();
+        } else if (act === "client-swap") {
+          var id = btn.getAttribute("data-id");
+          clientSwappedIds[id] = !clientSwappedIds[id];
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id] });
+          render();
+        }
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          mode = b.getAttribute("data-mode");
+          document.querySelectorAll(".mode-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_mode_switch", { mode: mode });
+          render();
+        });
+      });
+
+      document.querySelectorAll("#occasion-filters .filter-chip").forEach(function (c) {
+        c.addEventListener("click", function () {
+          activeFilter = c.getAttribute("data-filter");
+          document.querySelectorAll("#occasion-filters .filter-chip").forEach(function (x) { x.classList.toggle("active", x === c); });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

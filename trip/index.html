@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapsula — Pack 9 Pieces, Get 14 Weather-Ready Outfits</title>
+  <meta name="description" content="Visual carry-on capsule planner for one-bag travelers. Works 100% offline in airplane mode and saves €40–€65 checked bag fees." />
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body data-arm="trip">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span>Kapsula</a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="pl">PL</button>
+        </div>
+        <a class="btn btn-primary" href="#beta-form" data-track-cta="header_beta"
+           data-en="Join Android Beta" data-pl="Dołącz do bety">Join Android Beta</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow cognac" data-en="One-Bag · Carry-On · 100% Offline" data-pl="Bagaż podręczny · One-Bag · 100% Offline">One-Bag · Carry-On · 100% Offline</span>
+        <h1 data-en="Pack 9 pieces. Get 14 weather-ready outfits. Skip the €60 bag fee."
+            data-pl="Spakuj 9 rzeczy. Zyskaj 14 zestawów. Omiń 250 zł za bagaż.">Pack 9 pieces. Get 14 weather-ready outfits. Skip the €60 bag fee.</h1>
+        <p class="lead"
+           data-en="Stop building packing collages in Canva or Slides. Lay 9 pieces on your bed, snap them in 4 minutes, verify every color & weather combo, and use your travel capsule offline in airplane mode."
+           data-pl="Koniec z układaniem kolaży w Canvie przed lotem Ryanair czy Wizz Air. Zrób zdjęcia 9 rzeczom w 4 minuty, sprawdź wszystkie zestawy pod pogodę w miejscu docelowym i korzystaj offline w samolocie.">
+          Stop building packing collages in Canva or Slides. Lay 9 pieces on your bed, snap them in 4 minutes, verify every color & weather combo, and use your travel capsule offline in airplane mode.
+        </p>
+
+        <ul class="proof-list">
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Visual flat-lay outfits — spot orphan pieces before you zip your carry-on."
+                  data-pl="Wizualne kolaże zamiast tekstowej listy — od razu widzisz, która rzecz do niczego nie pasuje.">Visual flat-lay outfits — spot orphan pieces before you zip your carry-on.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Works 100% offline in airplane mode with fast local Rust combinatorics."
+                  data-pl="Działa w 100% offline w trybie samolotowym dzięki szybkiemu silnikowi Rust.">Works 100% offline in airplane mode with fast local Rust combinatorics.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Pays for itself on a single avoided Ryanair / Wizz Air / airline checked bag."
+                  data-pl="Zwraca się przy pierwszym unikniętym bagażu rejestrowanym (180–280 zł).">Pays for itself on a single avoided Ryanair / Wizz Air / airline checked bag.</span>
+          </li>
+        </ul>
+
+        <a class="btn btn-primary" href="#beta-form" data-track-cta="hero_beta"
+           data-en="Get Android Beta Access" data-pl="Odbierz dostęp do bety">Get Android Beta Access</a>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <img src="../assets/today_light.png" alt="Kapsula travel capsule outfit collage" />
+        </div>
+        <div class="phone-frame secondary">
+          <img src="../assets/wardrobe_grid.png" alt="Kapsula 9-item carry-on grid" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beta-form">
+      <div class="card">
+        <h2 data-en="Test Kapsula on your next carry-on trip"
+            data-pl="Przetestuj Kapsulę przed kolejnym lotem">Test Kapsula on your next carry-on trip</h2>
+        <p class="note"
+           data-en="Android closed beta is live now (iOS waitlist open). Takes 20 seconds."
+           data-pl="Zamknięta beta na Androida już działa (lista iOS otwarta). Zajmie 20 sekund.">
+          Android closed beta is live now (iOS waitlist open). Takes 20 seconds.
+        </p>
+
+        <form class="form-grid" data-kapsula-form="signup_submit">
+          <div class="field">
+            <label class="field-title" for="email" data-en="Your email" data-pl="Twój e-mail">Your email</label>
+            <input class="input" id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="Your phone" data-pl="Twój telefon">Your phone</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="os" value="android" checked /><span>Android</span></label>
+              <label class="pill-choice"><input type="radio" name="os" value="ios" /><span>iPhone (iOS waitlist)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="If it helps you pack carry-only & skip a €60 bag fee, what price feels fair?"
+                   data-pl="Jeśli oszczędza 250 zł na bagażu rejestrowanym, jaka cena jest uczciwa?">If it helps you pack carry-only & skip a €60 bag fee, what price feels fair?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="wtp" value="free_0" required /><span data-en="Free only (€0)" data-pl="Tylko darmowe (0 zł)">Free only (€0)</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="onetime_19" /><span data-en="€19 one-time" data-pl="79 zł jednorazowo">€19 one-time</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="annual_24" /><span data-en="€24 / year" data-pl="99 zł / rok">€24 / year</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="monthly_5" /><span data-en="€5 / month" data-pl="19 zł / mies.">€5 / month</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="How many trip items would you photograph on Day 1?" data-pl="Ile rzeczy na wyjazd sfotografujesz na start?">How many trip items would you photograph on Day 1?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="day1_items" value="5_10" checked /><span>5–10</span></label>
+              <label class="pill-choice"><input type="radio" name="day1_items" value="15_30" /><span>15–30</span></label>
+              <label class="pill-choice"><input type="radio" name="day1_items" value="30_plus" /><span>30+</span></label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-en="Request Beta Invite" data-pl="Poproś o dostęp do bety">Request Beta Invite</button>
+        </form>
+
+        <div id="form-success" class="success-box">
+          <strong data-en="You're on the list!" data-pl="Zapisano!">You're on the list!</strong>
+          <p style="margin:8px 0 12px;"
+             data-en="We'll email your beta invite shortly."
+             data-pl="Wkrótce wyślemy zaproszenie do bety.">
+            We'll email your beta invite shortly.
+          </p>
+          <a class="btn btn-outline" data-mailto-fallback href="mailto:kapsula@melnikov.pl"
+             data-en="Confirm via Email (1 tap)" data-pl="Potwierdź e-mailem (1 klik)">Confirm via Email (1 klik)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Kapsula · Carry-On Visual Capsules</span>
+      <span>kapsula@melnikov.pl</span>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/tracker.js"></script>
+</body>
+</html>

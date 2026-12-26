@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapsula — Calm Offline Capsule Closet for Android</title>
+  <meta name="description" content="The private, offline capsule wardrobe app for Android. No social feed, no cloud photo uploads, instant outfit combinatorics." />
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body data-arm="closet">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span>Kapsula</a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="pl">PL</button>
+        </div>
+        <a class="btn btn-primary" href="#beta-form" data-track-cta="header_beta"
+           data-en="Join Android Beta" data-pl="Dołącz do bety">Join Android Beta</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow" data-en="Offline · No Social Feed · Android" data-pl="Offline · Bez social mediów · Android">Offline · No Social Feed · Android</span>
+        <h1 data-en="The calm, offline capsule closet Android never got."
+            data-pl="Spokojna szafa kapsułowa offline na Androida.">The calm, offline capsule closet Android never got.</h1>
+        <p class="lead"
+           data-en="Catalog your real clothes with 2-tap on-device photo recognition, see every color-matched outfit in a clean flat-lay grid, and keep every photo strictly on your phone."
+           data-pl="Dodaj swoje ubrania w 2 kliknięcia z rozpoznawaniem na telefonie, oglądaj gotowe zestawy w czystym kolażu i trzymaj wszystkie zdjęcia wyłącznie lokalnie.">
+          Catalog your real clothes with 2-tap on-device photo recognition, see every color-matched outfit in a clean flat-lay grid, and keep every photo strictly on your phone.
+        </p>
+
+        <ul class="proof-list">
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="100% private on-device — photos, closet items, and city never leave your phone."
+                  data-pl="100% prywatności na urządzeniu — zdjęcia, ubrania i miasto nie trafiają do chmury.">100% private on-device — photos, closet items, and city never leave your phone.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Instant Rust outfit matrix + wear rotation + 3-day weather matching."
+                  data-pl="Natychmiastowa matryca zestawów + historia noszenia + dopasowanie do pogody.">Instant Rust outfit matrix + wear rotation + 3-day weather matching.</span>
+          </li>
+          <li>
+            <span class="proof-mark">✓</span>
+            <span data-en="Zero TikTok feeds, zero ads, zero $13/month cloud lock-in."
+                  data-pl="Zero reklam, zero social feedu, zero przymusowej chmury za 50 zł/mies.">Zero TikTok feeds, zero ads, zero $13/month cloud lock-in.</span>
+          </li>
+        </ul>
+
+        <a class="btn btn-primary" href="#beta-form" data-track-cta="hero_beta"
+           data-en="Get Android Beta Access" data-pl="Odbierz dostęp do bety">Get Android Beta Access</a>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <img src="../assets/wardrobe_grid.png" alt="Kapsula 2-column visual wardrobe grid" />
+        </div>
+        <div class="phone-frame secondary">
+          <img src="../assets/today_light.png" alt="Kapsula daily flat-lay lookbook" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beta-form">
+      <div class="card">
+        <h2 data-en="Join the early Android beta (20-second check)"
+            data-pl="Dołącz do zamkniętej bety (20 sekund)">Join the early Android beta (20-second check)</h2>
+        <p class="note"
+           data-en="We're inviting the first 50 testers in Google Play Closed Testing. No spam — only your beta invite."
+           data-pl="Zapraszamy pierwszych 50 testerów w Google Play. Zero spamu — wyślemy tylko zaproszenie do testu.">
+          We're inviting the first 50 testers in Google Play Closed Testing. No spam — only your beta invite.
+        </p>
+
+        <form class="form-grid" data-kapsula-form="signup_submit">
+          <div class="field">
+            <label class="field-title" for="email" data-en="Your email (for Play beta invite)" data-pl="Twój e-mail (do zaproszenia w Play)">Your email (for Play beta invite)</label>
+            <input class="input" id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="Your phone" data-pl="Twój telefon">Your phone</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="os" value="android" checked /><span>Android</span></label>
+              <label class="pill-choice"><input type="radio" name="os" value="ios" /><span>iPhone (iOS waitlist)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="After a free trial, what price feels fair for an offline private closet?"
+                   data-pl="Po bezpłatnym okresie próbnym jaka cena byłaby uczciwa?">After a free trial, what price feels fair for an offline private closet?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="wtp" value="free_0" required /><span data-en="Free only (€0)" data-pl="Tylko darmowe (0 zł)">Free only (€0)</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="onetime_19" /><span data-en="€19 one-time" data-pl="79 zł jednorazowo">€19 one-time</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="annual_24" /><span data-en="€24 / year" data-pl="99 zł / rok">€24 / year</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="monthly_5" /><span data-en="€5 / month" data-pl="19 zł / mies.">€5 / month</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-title" data-en="How many items would you add on Day 1?" data-pl="Ile rzeczy dodasz pierwszego dnia?">How many items would you add on Day 1?</label>
+            <div class="pill-group">
+              <label class="pill-choice"><input type="radio" name="day1_items" value="5_10" checked /><span>5–10</span></label>
+              <label class="pill-choice"><input type="radio" name="day1_items" value="15_30" /><span>15–30</span></label>
+              <label class="pill-choice"><input type="radio" name="day1_items" value="30_plus" /><span>30+</span></label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-en="Request Beta Invite" data-pl="Poproś o dostęp do bety">Request Beta Invite</button>
+        </form>
+
+        <div id="form-success" class="success-box">
+          <strong data-en="You're on the list!" data-pl="Zapisano!">You're on the list!</strong>
+          <p style="margin:8px 0 12px;"
+             data-en="Thank you — we'll send your Google Play beta link shortly."
+             data-pl="Dziękujemy — wkrótce wyślemy link do zamkniętych testów Google Play.">
+            Thank you — we'll send your Google Play beta link shortly.
+          </p>
+          <a class="btn btn-outline" data-mailto-fallback href="mailto:kapsula@melnikov.pl"
+             data-en="Confirm via Email (1 tap)" data-pl="Potwierdź e-mailem (1 klik)">Confirm via Email (1 tap)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Kapsula · 100% On-Device Privacy</span>
+      <span>kapsula@melnikov.pl</span>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/tracker.js"></script>
+</body>
+</html>
