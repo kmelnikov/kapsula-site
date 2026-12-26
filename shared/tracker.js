@@ -64,6 +64,11 @@
           }
         }
       });
+      document.querySelectorAll("a[data-lang-link]").forEach(function (link) {
+        var rawHref = link.getAttribute("href") || "";
+        var baseHref = rawHref.split("?")[0];
+        link.setAttribute("href", baseHref + "?lang=" + lang);
+      });
     }
 
     var initial = params.get("lang") === "pl" ? "pl" : document.documentElement.getAttribute("lang") || "en";
