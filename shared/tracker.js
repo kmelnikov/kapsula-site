@@ -1,6 +1,6 @@
 // Cookieless 1st-party validation telemetry (0 cookies, 0 localStorage, 0 3P pixels — pure RAM ephemeral session ID).
 (function () {
-  var cfg = window.KAPSULA_CONFIG || { endpointUrl: "", fallbackEmail: "kapsula@melnikov.pl" };
+  var cfg = window.KAPSULA_CONFIG || { endpointUrl: "", fallbackEmail: "hello@capsulefolio.com" };
   var sessionId = (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
     : "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -102,7 +102,7 @@
         if (mailLink) {
           var subject = encodeURIComponent("CapsuleFolio (" + getArm() + ") — " + (data.email || "lead"));
           var body = encodeURIComponent(JSON.stringify(data, null, 2));
-          mailLink.setAttribute("href", "mailto:" + (cfg.fallbackEmail || "kapsula@melnikov.pl") + "?subject=" + subject + "&body=" + body);
+          mailLink.setAttribute("href", "mailto:" + (cfg.fallbackEmail || "hello@capsulefolio.com") + "?subject=" + subject + "&body=" + body);
           if (cfg.endpointUrl) {
             mailLink.style.display = "none";
           }
