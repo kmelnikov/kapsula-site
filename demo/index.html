@@ -10,7 +10,7 @@
   <meta property="og:title" content="CapsuleFolio · Living Lookbook instead of static Canva PDF" />
   <meta property="og:description" content="Import your finished Canva PDF. Fix sold-out Zara or COS links across every buyer in 1 click while keeping 100% of your affiliate tags." />
   <meta property="og:url" content="https://capsulefolio.com/demo/" />
-  <meta property="og:image" content="https://capsulefolio.com/assets/photo_today_light.jpg" />
+  <meta property="og:image" content="https://capsulefolio.com/assets/atelier_today_light.jpg" />
   <link rel="stylesheet" href="../shared/styles.css" />
 </head>
 <body data-arm="demo">
@@ -34,7 +34,7 @@
       <h1 id="demo-title">Studio Anna Kowalska · Kapsuła Jesień–Zima</h1>
       <p id="demo-lead" class="lead" style="margin-bottom:14px;"></p>
 
-      <div id="dead-link-banner" class="alert-banner">
+      <div id="dead-link-banner" class="alert-banner hidden-client">
         <div>
           <strong id="banner-title"></strong>
           <p id="banner-desc" class="note" style="color:inherit;margin-top:4px;"></p>
@@ -42,13 +42,13 @@
         <button id="swap-zara-btn" type="button" class="btn btn-accent"></button>
       </div>
 
-      <div class="card" style="padding:14px 18px;margin-bottom:20px;background:var(--surface-alt);">
+      <div class="colophon-strip">
         <p id="mode-tip" class="note" style="color:var(--ink);"></p>
+        <span id="utm-note" class="note"></span>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
         <h2 id="items-heading">Elementy kapsuły (8 szt.)</h2>
-        <span id="utm-note" class="note"></span>
       </div>
       <div id="items-grid" class="items-grid"></div>
     </section>
@@ -311,27 +311,39 @@
       }
 
       var GARMENT_PHOTOS = {
-        coat: "../assets/garments/coat.jpg?v=2",
-        coatAlt: "../assets/garments/coat-alt.jpg?v=2",
-        blazer: "../assets/garments/blazer.jpg?v=2",
-        sweater: "../assets/garments/sweater.jpg?v=2",
-        shirt: "../assets/garments/shirt.jpg?v=2",
-        trousers: "../assets/garments/trousers.jpg?v=2",
-        jeans: "../assets/garments/jeans.jpg?v=2",
-        boots: "../assets/garments/boots.jpg?v=2",
-        bag: "../assets/garments/bag.jpg?v=2"
+        coat: "../assets/garments/coat.png?v=3",
+        coatAlt: "../assets/garments/coat-alt.png?v=3",
+        blazer: "../assets/garments/blazer.png?v=3",
+        sweater: "../assets/garments/sweater.png?v=3",
+        shirt: "../assets/garments/shirt.png?v=3",
+        trousers: "../assets/garments/trousers.png?v=3",
+        jeans: "../assets/garments/jeans.png?v=3",
+        boots: "../assets/garments/boots.png?v=3",
+        bag: "../assets/garments/bag.png?v=3"
       };
 
       function getItemDisplay(it) {
         var c = COPY[lang];
         var basePhoto = GARMENT_PHOTOS[it.id] || "";
         if (it.id === "coat" && zaraReplaced) {
-          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", photo: GARMENT_PHOTOS.coatAlt, isOwn: false, status: c.badgeUpdated, statusClass: "", cardClass: "swapped" };
+          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", photo: GARMENT_PHOTOS.coatAlt, isOwn: false, status: c.badgeUpdated, statusClass: "", cardClass: "swapped", showBadge: true };
         }
         if (clientSwappedIds[it.id]) {
-          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, photo: basePhoto, isOwn: true, status: c.badgeMine, statusClass: "mine", cardClass: "swapped" };
+          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, photo: basePhoto, isOwn: true, status: c.badgeMine, statusClass: "mine", cardClass: "swapped", showBadge: true };
         }
-        return { name: it.name, store: it.store + " · " + c.storeAff, price: it.price, color: it.color, photo: basePhoto, isOwn: false, status: it.dead ? c.badgeDead : c.badgeOk, statusClass: it.dead ? "dead" : "", cardClass: it.dead ? "sold-out" : "" };
+        var showDead = it.dead && mode === "stylist";
+        return {
+          name: it.name,
+          store: it.store + " · " + c.storeAff,
+          price: it.price,
+          color: it.color,
+          photo: basePhoto,
+          isOwn: false,
+          status: showDead ? c.badgeDead : c.badgeOk,
+          statusClass: showDead ? "dead" : "",
+          cardClass: showDead ? "sold-out" : "",
+          showBadge: showDead
+        };
       }
 
       function renderDynamic() {
@@ -341,21 +353,21 @@
           var d = getItemDisplay(it);
           var actionBtn = mode === "stylist"
             ? (it.id === "coat" && !zaraReplaced
-                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;font-size:12px;" data-action="swap-zara">' + c.btnSwapZara + '</button>'
-                : '<span class="note" style="font-size:12px;">' + c.noteVerified + '</span>')
-            : '<button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
+                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;min-height:38px;font-size:12px;" data-action="swap-zara">' + c.btnSwapZara + '</button>'
+                : '<span class="note" style="font-size:12px;padding:0 6px 4px;">' + c.noteVerified + '</span>')
+            : '<button type="button" class="btn btn-outline" style="padding:7px 10px;min-height:38px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
                 (clientSwappedIds[it.id] ? c.btnClientBack : c.btnClientSwap) +
               '</button>';
 
           return (
             '<div class="garment-card ' + d.cardClass + '">' +
               '<div class="garment-art">' +
-                '<span class="status-badge ' + d.statusClass + '">' + d.status + '</span>' +
+                (d.showBadge ? '<span class="status-badge ' + d.statusClass + '">' + d.status + '</span>' : '') +
                 '<img class="garment-photo" src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
                 (d.isOwn ? '<span class="own-swatch-pill" style="background:' + d.color + ';" title="' + d.name + '"></span>' : '') +
               '</div>' +
-              '<div>' +
-                '<div style="font-weight:600;font-size:14px;">' + d.name + '</div>' +
+              '<div class="garment-meta">' +
+                '<div class="garment-name">' + d.name + '</div>' +
                 '<div class="note" style="font-size:12px;">' + d.store + ' · ' + d.price + '</div>' +
               '</div>' +
               actionBtn +
@@ -366,22 +378,27 @@
         var visible = c.outfits.filter(function (o) {
           return activeFilter === "all" || o.tags.indexOf(activeFilter) !== -1;
         });
-        document.getElementById("outfit-grid").innerHTML = visible.map(function (o) {
+        document.getElementById("outfit-grid").innerHTML = visible.map(function (o, idx) {
           var labels = [];
-          var tiles = o.ids.map(function (id) {
+          var tiles = o.ids.map(function (id, pos) {
             var it = c.items.find(function (x) { return x.id === id; });
             var d = getItemDisplay(it);
             labels.push(d.name);
+            var cls = pos === 0 ? "hero-piece" : (pos === 3 && o.ids.length === 4 ? "span-bottom" : "");
             return (
-              '<div class="mini-tile ' + d.cardClass + '" title="' + d.name + '">' +
+              '<div class="mini-tile ' + cls + ' ' + d.cardClass + '" title="' + d.name + '">' +
                 '<img src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
               '</div>'
             );
           }).join("");
+          var lookIdx = "LOOK " + String(idx + 1).padStart(2, "0") + " / " + String(visible.length).padStart(2, "0");
           return (
             '<div class="outfit-card">' +
-              '<div style="font-family:var(--font-serif);font-size:18px;">' + o.title + '</div>' +
-              '<div class="outfit-swatches">' + tiles + '</div>' +
+              '<div>' +
+                '<div class="outfit-index">' + lookIdx + '</div>' +
+                '<div style="font-family:var(--font-serif);font-size:20px;letter-spacing:-0.02em;">' + o.title + '</div>' +
+              '</div>' +
+              '<div class="outfit-spread">' + tiles + '</div>' +
               '<div class="outfit-pieces-line">' + labels.join(" · ") + '</div>' +
               '<div class="note">' + o.note + '</div>' +
             '</div>'
@@ -392,6 +409,7 @@
         var bTitle = document.getElementById("banner-title");
         var bDesc = document.getElementById("banner-desc");
         var bBtn = document.getElementById("swap-zara-btn");
+        banner.classList.toggle("hidden-client", mode !== "stylist");
         if (zaraReplaced) {
           banner.classList.add("resolved");
           bTitle.textContent = c.bannerOkTitle;
