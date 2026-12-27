@@ -5,6 +5,15 @@
     ? crypto.randomUUID()
     : "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   var params = new URLSearchParams(window.location.search);
+  var firedOnce = {};
+  var pageViewSent = false;
+
+  function isLikelyBot() {
+    if (typeof navigator === "undefined") return false;
+    if (navigator.webdriver) return true;
+    var ua = (navigator.userAgent || "").toLowerCase();
+    return /facebookexternalhit|facebot|meta-externalagent|bot|crawler|spider|headless|slackbot|whatsapp|telegrambot|twitterbot|linkedinbot|curl|python-urllib|preview|bingpreview|lighthouse/.test(ua);
+  }
 
   function getArm() {
     var el = document.body;
@@ -15,7 +24,8 @@
     return document.documentElement.getAttribute("lang") || "en";
   }
 
-  function track(eventName, extra) {
+  function sendEvent(eventName, extra) {
+    if (isLikelyBot()) return null;
     var payload = Object.assign(
       {
         ts: new Date().toISOString(),
@@ -43,6 +53,24 @@
       } catch (e) {}
     }
     return payload;
+  }
+
+  function ensurePageView(trigger) {
+    if (pageViewSent || isLikelyBot()) return;
+    pageViewSent = true;
+    sendEvent("page_view", { verified_human: true, pv_trigger: trigger || "dwell_2s" });
+  }
+
+  function track(eventName, extra) {
+    if (isLikelyBot()) return null;
+    if (eventName !== "page_view") ensurePageView("interaction");
+    return sendEvent(eventName, extra);
+  }
+
+  function trackOnce(dedupeKey, eventName, extra) {
+    if (firedOnce[dedupeKey]) return null;
+    firedOnce[dedupeKey] = true;
+    return track(eventName, extra);
   }
 
   function setupLanguageToggle() {
@@ -113,17 +141,43 @@
     });
   }
 
+  function scheduleHumanPageView() {
+    if (isLikelyBot()) return;
+    var timer = null;
+    function armTimer() {
+      if (pageViewSent || timer || document.visibilityState !== "visible") return;
+      timer = setTimeout(function () {
+        timer = null;
+        if (document.visibilityState === "visible") ensurePageView("dwell_2s");
+      }, 2000);
+    }
+    armTimer();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        armTimer();
+      } else if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupLanguageToggle();
     setupSignupForm();
-    track("page_view");
+    scheduleHumanPageView();
 
     document.querySelectorAll("[data-track-cta]").forEach(function (el) {
       el.addEventListener("click", function () {
-        track("cta_click", { cta_id: el.getAttribute("data-track-cta") });
+        var ctaId = el.getAttribute("data-track-cta");
+        track("cta_click", { cta_id: ctaId });
+        if (ctaId === "pilot_submit") {
+          trackOnce("stylist_cta", "stylist_cta_click", { intent_source: "pilot_submit" });
+        }
       });
     });
   });
 
   window.KapsulaTrack = track;
+  window.KapsulaTrackOnce = trackOnce;
 })();
