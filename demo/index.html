@@ -44,7 +44,10 @@
 
       <div class="colophon-strip">
         <p id="mode-tip" class="note" style="color:var(--ink);"></p>
-        <span id="utm-note" class="note"></span>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="utm-note" class="note"></span>
+          <a id="jump-pilot-link" href="#pilot-form" class="btn btn-outline" style="padding:5px 12px;min-height:32px;font-size:12px;" data-track-cta="jump_pilot_form">Przetestuj na swoim PDF ↓</a>
+        </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
@@ -283,6 +286,8 @@
         document.getElementById("demo-lead").innerHTML = c.lead;
         document.getElementById("items-heading").textContent = c.itemsHeading;
         document.getElementById("utm-note").textContent = c.utmNote;
+        var jumpLink = document.getElementById("jump-pilot-link");
+        if (jumpLink) jumpLink.textContent = lang === "pl" ? "Przetestuj na swoim PDF ↓" : "Test on my PDF ↓";
         document.getElementById("outfits-heading").textContent = c.outfitsHeading;
         document.getElementById("pilot-eyebrow").textContent = c.pilotEyebrow;
         document.getElementById("pilot-title").textContent = c.pilotTitle;

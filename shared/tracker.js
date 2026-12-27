@@ -12,7 +12,7 @@
     if (typeof navigator === "undefined") return false;
     if (navigator.webdriver) return true;
     var ua = (navigator.userAgent || "").toLowerCase();
-    return /facebookexternalhit|facebot|meta-externalagent|bot|crawler|spider|headless|slackbot|whatsapp|telegrambot|twitterbot|linkedinbot|curl|python-urllib|preview|bingpreview|lighthouse/.test(ua);
+    return /facebookexternalhit|facebot|meta-externalagent|facebookcatalog|bot|crawler|spider|headless|slackbot|slack-imgproxy|whatsapp|telegrambot|twitterbot|linkedinbot|curl|python-urllib|bingpreview|lighthouse/.test(ua);
   }
 
   function getArm() {
@@ -171,8 +171,8 @@
       el.addEventListener("click", function () {
         var ctaId = el.getAttribute("data-track-cta");
         track("cta_click", { cta_id: ctaId });
-        if (ctaId === "pilot_submit") {
-          trackOnce("stylist_cta", "stylist_cta_click", { intent_source: "pilot_submit" });
+        if (ctaId === "pilot_submit" || ctaId === "jump_pilot_form") {
+          trackOnce("stylist_cta", "stylist_cta_click", { intent_source: ctaId });
         }
       });
     });
