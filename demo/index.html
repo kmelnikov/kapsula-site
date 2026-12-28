@@ -55,6 +55,13 @@
         <h2 id="items-heading">Capsule pieces (8 items)</h2>
         <span id="tap-filter-hint" class="note"></span>
       </div>
+      <div id="items-filter-toast" class="piece-filter-bar" style="margin:8px 0 4px;">
+        <span id="items-filter-text"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="items-filter-jump" href="#outfits-section" class="btn btn-accent" style="padding:4px 12px;min-height:30px;font-size:12px;"></a>
+          <button type="button" id="items-filter-clear" class="btn btn-outline" style="padding:4px 12px;min-height:30px;font-size:12px;"></button>
+        </div>
+      </div>
       <div id="items-grid" class="items-grid"></div>
     </section>
 
@@ -160,6 +167,9 @@
           looksWord: "zest.",
           filterBannerPrefix: "Pokazuję zestawy z rzeczą: ",
           filterBannerClear: "Pokaż wszystkie ×",
+          filterJumpBtn: "Zobacz zestawy ↓",
+          emptyOutfitsText: "Brak zestawów łączących tę rzecz i wybraną okazję.",
+          emptyOutfitsBtn: "Wyczyść filtry",
           shopCta: "Sklep",
           uploadOwn: "Wgraj własne zdjęcie (lokalnie)",
           filters: [
@@ -243,6 +253,9 @@
           looksWord: "looks",
           filterBannerPrefix: "Showing outfits with: ",
           filterBannerClear: "Show all ×",
+          filterJumpBtn: "Jump to looks ↓",
+          emptyOutfitsText: "No outfits combine this piece with the selected occasion.",
+          emptyOutfitsBtn: "Reset filters",
           shopCta: "Shop",
           uploadOwn: "Use my photo (stays local)",
           filters: [
@@ -342,6 +355,8 @@
         document.getElementById("jump-pilot-link").textContent = lang === "pl" ? "Przetestuj na swoim PDF ↓" : "Test on my PDF ↓";
         document.getElementById("outfits-heading").textContent = c.outfitsHeading;
         document.getElementById("clear-piece-filter").textContent = c.filterBannerClear;
+        document.getElementById("items-filter-jump").textContent = c.filterJumpBtn;
+        document.getElementById("items-filter-clear").textContent = c.filterBannerClear;
         document.getElementById("pilot-eyebrow").textContent = c.pilotEyebrow;
         document.getElementById("pilot-title").textContent = c.pilotTitle;
         document.getElementById("pilot-note").textContent = c.pilotNote;
@@ -440,17 +455,22 @@
 
         var visible = core.filterOutfits(c.outfits, activeFilter, selectedPieceId);
         var filterBar = document.getElementById("piece-filter-bar");
+        var topToast = document.getElementById("items-filter-toast");
         if (selectedPieceId) {
           var selItem = c.items.find(function (x) { return x.id === selectedPieceId; });
           var selDisp = selItem ? getItemDisplay(selItem) : null;
-          document.getElementById("piece-filter-text").textContent =
-            c.filterBannerPrefix + (selDisp ? selDisp.name : selectedPieceId) + " (" + visible.length + " / " + c.outfits.length + ")";
+          var summary = c.filterBannerPrefix + (selDisp ? selDisp.name : selectedPieceId) + " (" + visible.length + " / " + c.outfits.length + ")";
+          document.getElementById("piece-filter-text").textContent = summary;
+          document.getElementById("items-filter-text").textContent = summary;
           filterBar.classList.add("visible");
+          topToast.classList.add("visible");
         } else {
           filterBar.classList.remove("visible");
+          topToast.classList.remove("visible");
         }
 
-        document.getElementById("outfit-grid").innerHTML = visible.map(function (o, idx) {
+        document.getElementById("outfit-grid").innerHTML = visible.length
+          ? visible.map(function (o, idx) {
           var labels = [];
           var tiles = o.ids.map(function (id, pos) {
             var it = c.items.find(function (x) { return x.id === id; });
@@ -475,7 +495,11 @@
               '<div class="note">' + o.note + '</div>' +
             '</div>'
           );
-        }).join("");
+        }).join("")
+          : '<div class="card" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+              '<span class="note" style="color:var(--ink);">' + c.emptyOutfitsText + '</span>' +
+              '<button type="button" class="btn btn-outline" data-reset-all-filters style="padding:6px 14px;min-height:36px;font-size:13px;">' + c.emptyOutfitsBtn + '</button>' +
+            '</div>';
 
         var banner = document.getElementById("dead-link-banner");
         var bTitle = document.getElementById("banner-title");
@@ -507,6 +531,21 @@
 
       document.getElementById("clear-piece-filter").addEventListener("click", function () {
         selectedPieceId = null;
+        renderDynamic();
+      });
+
+      document.getElementById("items-filter-clear").addEventListener("click", function () {
+        selectedPieceId = null;
+        renderDynamic();
+      });
+
+      document.getElementById("items-grid").addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var target = e.target.closest("[data-filter-piece]");
+        if (!target) return;
+        e.preventDefault();
+        var pieceId = target.getAttribute("data-filter-piece");
+        selectedPieceId = selectedPieceId === pieceId ? null : pieceId;
         renderDynamic();
       });
 
@@ -558,6 +597,13 @@
       });
 
       document.getElementById("outfit-grid").addEventListener("click", function (e) {
+        if (e.target.closest("[data-reset-all-filters]")) {
+          selectedPieceId = null;
+          activeFilter = "all";
+          renderStaticCopy();
+          renderDynamic();
+          return;
+        }
         if (e.target.closest(".mini-tile") && window.KapsulaTrackOnce) {
           window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", { intent_source: "outfit_tile", mode: mode, lang: lang });
         }

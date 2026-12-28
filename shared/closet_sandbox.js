@@ -26,6 +26,7 @@
   var weatherKey = "rain2";
   var occasionKey = "everyday";
   var lookCursor = 0;
+  var lastLoggedCount = 0;
 
   function currentLang() {
     return document.documentElement.getAttribute("lang") === "pl" ? "pl" : "en";
@@ -110,6 +111,14 @@
       ? ("LOOK " + String(lookCursor + 1).padStart(2, "0") + " / " + String(looks.length).padStart(2, "0"))
       : "LOOK 00 / 00";
 
+    var loggedNote = lastLoggedCount > 0
+      ? '<div class="note" style="color:var(--sage);font-weight:600;">' +
+          (lang === "pl"
+            ? ("✓ Zapisano zestaw (#" + lastLoggedCount + ") — liczniki noszenia i kolejność zostały zaktualizowane.")
+            : ("✓ Logged look #" + lastLoggedCount + " — wear counts updated and rotation re-ranked.")) +
+        '</div>'
+      : '';
+
     root.innerHTML =
       '<div class="sandbox-shell">' +
         '<div class="sandbox-look-card">' +
@@ -120,6 +129,7 @@
           '<div class="sandbox-controls">' + weatherHtml + '</div>' +
           '<div class="sandbox-controls">' + occHtml + '</div>' +
           lookHtml +
+          loggedNote +
           '<div class="sandbox-actions-row">' +
             '<button type="button" class="btn btn-primary" data-sb-wear ' + (!current ? "disabled" : "") + '>' + (lang === "pl" ? "Załóż dziś ✓" : "Wear this ✓") + '</button>' +
             '<button type="button" class="btn btn-outline" data-sb-next ' + (looks.length < 2 ? "disabled" : "") + '>' + (lang === "pl" ? "Następny zestaw →" : "Next look →") + '</button>' +
@@ -141,54 +151,52 @@
       '</div>';
   }
 
+  function logCurrentLook() {
+    var cur = generateLooks()[lookCursor];
+    if (!cur) return;
+    cur.pieces.forEach(function (p) { p.wears += 1; });
+    lastLoggedCount += 1;
+    lookCursor = 0;
+    if (window.KapsulaTrack) window.KapsulaTrack("sandbox_wear_look", {});
+    renderSandbox();
+  }
+
+  function handleSandboxClick(e) {
+    var wBtn = e.target.closest("[data-sb-weather]");
+    if (wBtn) {
+      weatherKey = wBtn.getAttribute("data-sb-weather");
+      lookCursor = 0;
+      if (window.KapsulaTrack) window.KapsulaTrack("sandbox_weather", { weather: weatherKey });
+      return renderSandbox();
+    }
+    var oBtn = e.target.closest("[data-sb-occ]");
+    if (oBtn) {
+      occasionKey = oBtn.getAttribute("data-sb-occ");
+      lookCursor = 0;
+      if (window.KapsulaTrack) window.KapsulaTrack("sandbox_occasion", { occasion: occasionKey });
+      return renderSandbox();
+    }
+    var tBtn = e.target.closest("[data-sb-toggle]");
+    if (tBtn) {
+      var id = tBtn.getAttribute("data-sb-toggle");
+      var found = items.find(function (x) { return x.id === id; });
+      if (found) found.active = !found.active;
+      lookCursor = 0;
+      if (window.KapsulaTrack) window.KapsulaTrack("sandbox_toggle_piece", { piece_id: id });
+      return renderSandbox();
+    }
+    if (e.target.closest("[data-sb-next]")) {
+      lookCursor += 1;
+      if (window.KapsulaTrack) window.KapsulaTrack("sandbox_next_look", {});
+      return renderSandbox();
+    }
+    if (e.target.closest("[data-sb-wear]")) logCurrentLook();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var root = document.getElementById("closet-sandbox-root");
     if (!root) return;
-
-    root.addEventListener("click", function (e) {
-      var wBtn = e.target.closest("[data-sb-weather]");
-      if (wBtn) {
-        weatherKey = wBtn.getAttribute("data-sb-weather");
-        lookCursor = 0;
-        if (window.KapsulaTrack) window.KapsulaTrack("sandbox_weather", { weather: weatherKey });
-        renderSandbox();
-        return;
-      }
-      var oBtn = e.target.closest("[data-sb-occ]");
-      if (oBtn) {
-        occasionKey = oBtn.getAttribute("data-sb-occ");
-        lookCursor = 0;
-        if (window.KapsulaTrack) window.KapsulaTrack("sandbox_occasion", { occasion: occasionKey });
-        renderSandbox();
-        return;
-      }
-      var tBtn = e.target.closest("[data-sb-toggle]");
-      if (tBtn) {
-        var id = tBtn.getAttribute("data-sb-toggle");
-        var found = items.find(function (x) { return x.id === id; });
-        if (found) found.active = !found.active;
-        lookCursor = 0;
-        if (window.KapsulaTrack) window.KapsulaTrack("sandbox_toggle_piece", { piece_id: id });
-        renderSandbox();
-        return;
-      }
-      if (e.target.closest("[data-sb-next]")) {
-        lookCursor += 1;
-        if (window.KapsulaTrack) window.KapsulaTrack("sandbox_next_look", {});
-        renderSandbox();
-        return;
-      }
-      if (e.target.closest("[data-sb-wear]")) {
-        var looks = generateLooks();
-        var cur = looks[lookCursor];
-        if (cur) {
-          cur.pieces.forEach(function (p) { p.wears += 1; });
-          lookCursor = 0;
-          if (window.KapsulaTrack) window.KapsulaTrack("sandbox_wear_look", {});
-          renderSandbox();
-        }
-      }
-    });
+    root.addEventListener("click", handleSandboxClick);
 
     root.addEventListener("change", function (e) {
       if (e.target.id !== "sb-upload-input" || !e.target.files || !e.target.files[0]) return;
