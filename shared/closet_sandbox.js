@@ -94,7 +94,10 @@
         '</div>' +
         '<div class="outfit-pieces-line">' + current.pieces.map(function (p) { return p[lang]; }).join(" · ") + '</div>'
       )
-      : '<p class="note" style="padding:28px 0;">' + (lang === "pl" ? "Włącz co najmniej 1 okrycie, górę, dół i buty po prawej stronie." : "Keep at least 1 outer layer, top, bottom, and pair of shoes enabled.") + '</p>';
+      : '<div style="padding:20px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;">' +
+          '<p class="note">' + (lang === "pl" ? "Włącz co najmniej 1 okrycie, górę, dół i buty po prawej stronie." : "Keep at least 1 outer layer, top, bottom, and pair of shoes enabled.") + '</p>' +
+          '<button type="button" class="btn btn-outline" data-sb-reset style="padding:6px 14px;min-height:36px;font-size:13px;">' + (lang === "pl" ? "Przywróć całą kapsułę ↺" : "Reset full capsule ↺") + '</button>' +
+        '</div>';
 
     var shelfHtml = items.map(function (it) {
       var wearLabel = lang === "pl" ? ("założono " + it.wears + "×") : ("worn " + it.wears + "×");
@@ -107,9 +110,10 @@
       );
     }).join("");
 
+    var lookWord = lang === "pl" ? "ZESTAW " : "LOOK ";
     var lookCounter = looks.length
-      ? ("LOOK " + String(lookCursor + 1).padStart(2, "0") + " / " + String(looks.length).padStart(2, "0"))
-      : "LOOK 00 / 00";
+      ? (lookWord + String(lookCursor + 1).padStart(2, "0") + " / " + String(looks.length).padStart(2, "0"))
+      : (lookWord + "00 / 00");
 
     var loggedNote = lastLoggedCount > 0
       ? '<div class="note" style="color:var(--sage);font-weight:600;">' +
@@ -124,7 +128,7 @@
         '<div class="sandbox-look-card">' +
           '<div class="sandbox-topbar">' +
             '<span class="outfit-index">' + lookCounter + '</span>' +
-            '<span class="sandbox-weather-pill">' + WEATHER_MODES[weatherKey][lang] + '</span>' +
+            '<span class="note" style="font-size:12px;">' + (lang === "pl" ? "100% lokalnie" : "100% on-device") + '</span>' +
           '</div>' +
           '<div class="sandbox-controls">' + weatherHtml + '</div>' +
           '<div class="sandbox-controls">' + occHtml + '</div>' +
@@ -188,6 +192,11 @@
     if (e.target.closest("[data-sb-next]")) {
       lookCursor += 1;
       if (window.KapsulaTrack) window.KapsulaTrack("sandbox_next_look", {});
+      return renderSandbox();
+    }
+    if (e.target.closest("[data-sb-reset]")) {
+      items.forEach(function (x) { x.active = true; });
+      lookCursor = 0;
       return renderSandbox();
     }
     if (e.target.closest("[data-sb-wear]")) logCurrentLook();

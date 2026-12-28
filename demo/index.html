@@ -11,6 +11,8 @@
   <meta property="og:description" content="Import your finished Canva PDF. Tap one piece to filter matching looks and fix sold-out links across every buyer in 1 click while keeping 100% of your affiliate tags." />
   <meta property="og:url" content="https://capsulefolio.com/demo/" />
   <meta property="og:image" content="https://capsulefolio.com/assets/atelier_today_light.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="../shared/styles.css" />
   <link rel="stylesheet" href="../shared/sandbox.css" />
 </head>
@@ -155,6 +157,7 @@
       var COPY = {
         pl: {
           brandSub: "dla stylistek",
+          pageTitle: "CapsuleFolio · Żywy Lookbook zamiast statycznego PDF z Canvy",
           modeClient: "Tryb klientki",
           modeStylist: "Tryb stylistki ✦",
           eyebrow: "Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji",
@@ -170,6 +173,8 @@
           filterJumpBtn: "Zobacz zestawy ↓",
           emptyOutfitsText: "Brak zestawów łączących tę rzecz i wybraną okazję.",
           emptyOutfitsBtn: "Wyczyść filtry",
+          deadClientNote: "Wyprzedany w Zara (404)",
+          lookWord: "ZESTAW ",
           shopCta: "Sklep",
           uploadOwn: "Wgraj własne zdjęcie (lokalnie)",
           filters: [
@@ -241,6 +246,7 @@
         },
         en: {
           brandSub: "for stylists",
+          pageTitle: "CapsuleFolio · Living Lookbook instead of static Canva PDF",
           modeClient: "Client view",
           modeStylist: "Stylist mode ✦",
           eyebrow: "Live demo from Canva PDF import · Zero app install for clients",
@@ -256,6 +262,8 @@
           filterJumpBtn: "Jump to looks ↓",
           emptyOutfitsText: "No outfits combine this piece with the selected occasion.",
           emptyOutfitsBtn: "Reset filters",
+          deadClientNote: "Sold out at Zara (404)",
+          lookWord: "LOOK ",
           shopCta: "Shop",
           uploadOwn: "Use my photo (stays local)",
           filters: [
@@ -339,6 +347,7 @@
       function renderStaticCopy() {
         var c = COPY[lang];
         document.documentElement.setAttribute("lang", lang);
+        document.title = c.pageTitle;
         document.querySelectorAll("[data-demo-lang]").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-demo-lang") === lang);
         });
@@ -404,12 +413,11 @@
           };
         }
         var isDead = it.dead && !zaraReplaced;
-        var showDead = isDead && mode === "stylist";
         return {
           name: it.name, store: it.store, price: it.price,
           photo: basePhoto, ownTint: false, isOwn: false, isDead: isDead,
-          status: showDead ? c.badgeDead : "", statusClass: showDead ? "dead" : "",
-          cardClass: showDead ? "sold-out" : "", showBadge: showDead,
+          status: isDead ? c.badgeDead : "", statusClass: isDead ? "dead" : "",
+          cardClass: isDead ? "sold-out" : "", showBadge: isDead,
           shopUrl: isDead ? "" : core.buildAffiliateUrl(it.store, it.name, false)
         };
       }
@@ -423,7 +431,9 @@
           var isSelected = selectedPieceId === it.id;
           var shopLinkHtml = d.shopUrl
             ? '<a class="shop-aff-link" href="' + d.shopUrl + '" target="_blank" rel="noopener noreferrer" data-shop-link="' + it.id + '"><span>' + c.shopCta + ' ' + d.store + ' · ' + d.price + '</span><span>↗</span></a>'
-            : '';
+            : (d.isDead && mode === "client"
+                ? '<span class="dead-pill-muted">' + c.deadClientNote + '</span>'
+                : '');
 
           var actionHtml = mode === "stylist"
             ? (it.id === "coat" && !zaraReplaced
@@ -475,7 +485,9 @@
           var tiles = o.ids.map(function (id, pos) {
             var it = c.items.find(function (x) { return x.id === id; });
             var d = getItemDisplay(it);
-            labels.push(d.name);
+            labels.push(d.shopUrl
+              ? '<a class="outfit-piece-link" href="' + d.shopUrl + '" target="_blank" rel="noopener noreferrer" data-outfit-shop="' + it.id + '">' + d.name + ' ↗</a>'
+              : '<span>' + d.name + '</span>');
             var cls = pos === 0 ? "hero-piece" : (pos === 3 && o.ids.length === 4 ? "span-bottom" : "");
             return (
               '<div class="mini-tile ' + cls + ' ' + d.cardClass + '" title="' + d.name + '">' +
@@ -483,7 +495,7 @@
               '</div>'
             );
           }).join("");
-          var lookIdx = "LOOK " + String(idx + 1).padStart(2, "0") + " / " + String(visible.length).padStart(2, "0");
+          var lookIdx = c.lookWord + String(idx + 1).padStart(2, "0") + " / " + String(visible.length).padStart(2, "0");
           return (
             '<div class="outfit-card">' +
               '<div>' +
