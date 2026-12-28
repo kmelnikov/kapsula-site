@@ -107,7 +107,14 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var lang = params.get("lang") === "en" ? "en" : "pl";
-      var mode = "client";
+      function resolveInitialMode(sp) {
+        var explicit = (sp.get("mode") || "").toLowerCase();
+        if (explicit === "stylist" || explicit === "client") return explicit;
+        var src = (sp.get("utm_source") || "").toLowerCase();
+        if (/^(outreach|ig_ads|ig_dm|ig_bio|pl_buyer)/.test(src)) return "stylist";
+        return "client";
+      }
+      var mode = resolveInitialMode(params);
       var zaraReplaced = false;
       var activeFilter = "all";
       var clientSwappedIds = {};
@@ -475,10 +482,16 @@
         }
       });
 
+      function syncModeButtons() {
+        document.querySelectorAll(".mode-btn").forEach(function (x) {
+          x.classList.toggle("active", x.getAttribute("data-mode") === mode);
+        });
+      }
+
       document.querySelectorAll(".mode-btn").forEach(function (b) {
         b.addEventListener("click", function () {
           mode = b.getAttribute("data-mode");
-          document.querySelectorAll(".mode-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+          syncModeButtons();
           if (window.KapsulaTrack) window.KapsulaTrack("demo_mode_switch", { mode: mode, lang: lang });
           if (mode === "stylist" && window.KapsulaTrackOnce) {
             window.KapsulaTrackOnce("stylist_cta", "stylist_cta_click", { intent_source: "mode_stylist", lang: lang });
@@ -504,6 +517,7 @@
         });
       });
 
+      syncModeButtons();
       renderStaticCopy();
       renderDynamic();
     })();
