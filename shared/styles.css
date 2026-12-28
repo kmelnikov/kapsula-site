@@ -750,6 +750,18 @@ h3 {
   gap: 12px;
 }
 
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: 1fr;

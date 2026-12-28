@@ -4,16 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CapsuleFolio — Calm Offline Capsule Closet for Android &amp; iOS</title>
-  <meta name="description" content="The private, offline capsule wardrobe app for Android & iOS. No social feed, no cloud photo uploads, instant outfit combinatorics." />
+  <meta name="description" content="Try the private, offline capsule wardrobe engine right in your browser — zero cloud photo uploads, instant weather-matched outfits on Android & iOS." />
   <link rel="canonical" href="https://capsulefolio.com/closet/" />
   <meta property="og:title" content="CapsuleFolio — Private Offline Capsule Closet" />
   <meta property="og:image" content="https://capsulefolio.com/assets/atelier_wardrobe.jpg" />
   <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="../shared/sandbox.css" />
 </head>
 <body data-arm="closet">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="../"><span class="brand-dot"></span>CapsuleFolio</a>
+      <a class="brand" href="../" data-lang-link><span class="brand-dot"></span>CapsuleFolio</a>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
@@ -35,6 +36,13 @@
           Catalog your real clothes with 2-tap on-device photo recognition, see every color-matched outfit in a clean flat-lay grid, and keep every photo strictly on your phone.
         </p>
 
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+          <a class="btn btn-accent" href="#live-sandbox" data-track-cta="hero_try_sandbox"
+             data-en="Try Live Closet Sandbox ↓" data-pl="Wypróbuj szafę w przeglądarce ↓">Try Live Closet Sandbox ↓</a>
+          <a class="btn btn-primary" href="#beta-form" data-track-cta="hero_beta"
+             data-en="Get Early Beta Access" data-pl="Odbierz dostęp do bety">Get Early Beta Access</a>
+        </div>
+
         <ul class="proof-list">
           <li>
             <span class="proof-mark">✓</span>
@@ -43,8 +51,8 @@
           </li>
           <li>
             <span class="proof-mark">✓</span>
-            <span data-en="Instant Rust outfit matrix + wear rotation + 3-day weather matching."
-                  data-pl="Natychmiastowa matryca zestawów + historia noszenia + dopasowanie do pogody.">Instant Rust outfit matrix + wear rotation + 3-day weather matching.</span>
+            <span data-en="Instant offline outfit matrix + wear rotation + 3-day weather matching."
+                  data-pl="Natychmiastowa matryca zestawów offline + historia noszenia + dopasowanie do pogody.">Instant offline outfit matrix + wear rotation + 3-day weather matching.</span>
           </li>
           <li>
             <span class="proof-mark">✓</span>
@@ -52,9 +60,6 @@
                   data-pl="Zero reklam, zero social feedu, zero przymusowej chmury za 50 zł/mies.">Zero TikTok feeds, zero ads, zero $13/month cloud lock-in.</span>
           </li>
         </ul>
-
-        <a class="btn btn-primary" href="#beta-form" data-track-cta="hero_beta"
-           data-en="Get Early Beta Access" data-pl="Odbierz dostęp do bety">Get Early Beta Access</a>
       </div>
 
       <div class="phone-stage">
@@ -65,6 +70,18 @@
           <img src="../assets/atelier_today_light.jpg" alt="CapsuleFolio daily flat-lay lookbook" />
         </div>
       </div>
+    </section>
+
+    <section class="section" id="live-sandbox" style="padding-top:12px;">
+      <span class="eyebrow cognac" data-en="Interactive Browser Preview · Zero Install · Zero Uploads" data-pl="Interaktywny podgląd w przeglądarce · Bez instalacji">Interactive Browser Preview · Zero Install · Zero Uploads</span>
+      <h2 data-en="Try the outfit engine right now"
+          data-pl="Przetestuj silnik zestawów na żywo">Try the outfit engine right now</h2>
+      <p class="note"
+         data-en="Toggle weather or occasion, mark an outfit worn to see rotation update, or add your own photo locally (never leaves your browser)."
+         data-pl="Zmieniaj pogodę lub okazję, oznacz zestaw jako założony, aby zobaczyć rotację, albo dodaj własne zdjęcie (zostaje wyłącznie w przeglądarce).">
+        Toggle weather or occasion, mark an outfit worn to see rotation update, or add your own photo locally (never leaves your browser).
+      </p>
+      <div id="closet-sandbox-root"></div>
     </section>
 
     <section class="section" id="beta-form">
@@ -95,10 +112,10 @@
             <label class="field-title" data-en="After a free trial, what price feels fair for an offline private closet?"
                    data-pl="Po bezpłatnym okresie próbnym jaka cena byłaby uczciwa?">After a free trial, what price feels fair for an offline private closet?</label>
             <div class="pill-group">
-              <label class="pill-choice"><input type="radio" name="wtp" value="free_0" required /><span data-en="Free only (€0)" data-pl="Tylko darmowe (0 zł)">Free only (€0)</span></label>
-              <label class="pill-choice"><input type="radio" name="wtp" value="onetime_19" /><span data-en="€19 one-time" data-pl="79 zł jednorazowo">€19 one-time</span></label>
-              <label class="pill-choice"><input type="radio" name="wtp" value="annual_24" /><span data-en="€24 / year" data-pl="99 zł / rok">€24 / year</span></label>
-              <label class="pill-choice"><input type="radio" name="wtp" value="monthly_5" /><span data-en="€5 / month" data-pl="19 zł / mies.">€5 / month</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="free_0" required /><span data-en="Free only ($0)" data-pl="Tylko darmowe (0 zł)">Free only ($0)</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="onetime_19" /><span data-en="$19 one-time" data-pl="79 zł jednorazowo">$19 one-time</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="annual_24" /><span data-en="$24 / year" data-pl="99 zł / rok">$24 / year</span></label>
+              <label class="pill-choice"><input type="radio" name="wtp" value="monthly_5" /><span data-en="$5 / month" data-pl="19 zł / mies.">$5 / month</span></label>
             </div>
           </div>
 
@@ -117,9 +134,9 @@
         <div id="form-success" class="success-box">
           <strong data-en="You're on the list!" data-pl="Zapisano!">You're on the list!</strong>
           <p style="margin:8px 0 12px;"
-             data-en="Thank you — we'll send your Google Play beta link shortly."
-             data-pl="Dziękujemy — wkrótce wyślemy link do zamkniętych testów Google Play.">
-            Thank you — we'll send your Google Play beta link shortly.
+             data-en="Thank you — we'll send your beta invite shortly."
+             data-pl="Dziękujemy — wkrótce wyślemy zaproszenie do zamkniętych testów.">
+            Thank you — we'll send your beta invite shortly.
           </p>
           <a class="btn btn-outline" data-mailto-fallback href="mailto:hello@capsulefolio.com"
              data-en="Confirm via Email (1 tap)" data-pl="Potwierdź e-mailem (1 klik)">Confirm via Email (1 tap)</a>
@@ -128,13 +145,14 @@
     </section>
 
     <footer class="footer">
-      <span data-en="CapsuleFolio · 0 cookies · 100% On-Device · GDPR art. 13: email used solely for beta invite; delete anytime via hello@capsulefolio.com"
-            data-pl="CapsuleFolio · 0 cookies · 100% lokalnie · RODO art. 13: e-mail wyłącznie do zaproszenia do bety; usunięcie: hello@capsulefolio.com">CapsuleFolio · 0 cookies · 100% On-Device · GDPR art. 13: email used solely for beta invite; delete anytime via hello@capsulefolio.com</span>
-      <span>hello@capsulefolio.com</span>
+      <span data-en="CapsuleFolio · Built in Krakow · 0 cookies · 100% On-Device · GDPR art. 13"
+            data-pl="CapsuleFolio · Tworzone w Krakowie · 0 cookies · 100% lokalnie · RODO art. 13">CapsuleFolio · Built in Krakow · 0 cookies · 100% On-Device · GDPR art. 13</span>
+      <span class="footer-links"><a href="../privacy/" data-lang-link data-en="Privacy" data-pl="Prywatność">Privacy</a> · <a href="mailto:hello@capsulefolio.com">hello@capsulefolio.com</a></span>
     </footer>
   </div>
 
   <script src="../shared/config.js"></script>
   <script src="../shared/tracker.js"></script>
+  <script src="../shared/closet_sandbox.js"></script>
 </body>
 </html>

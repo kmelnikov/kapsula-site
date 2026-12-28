@@ -1,0 +1,86 @@
+// Pure deterministic helpers for CapsuleFolio Living Lookbook (/demo/).
+// Shared by browser UI and Node unit tests (zero DOM or network side effects).
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  } else {
+    root.CapsuleDemoCore = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window, function () {
+  var STYLIST_UTM_RE = /^(outreach|ig_ads|ig_dm|ig_bio|pl_buyer)/;
+  var PL_UTM_RE = /^(ig_ads|ig_dm|ig_bio|pl_buyer|pl_)/;
+
+  function resolveInitialLang(params) {
+    var explicit = (params.get("lang") || "").toLowerCase();
+    if (explicit === "en" || explicit === "pl") return explicit;
+    var src = (params.get("utm_source") || "").toLowerCase();
+    var camp = (params.get("utm_campaign") || "").toLowerCase();
+    if (PL_UTM_RE.test(src) || /^pl_/.test(camp)) return "pl";
+    return "en";
+  }
+
+  function resolveInitialMode(params) {
+    var explicit = (params.get("mode") || "").toLowerCase();
+    if (explicit === "stylist" || explicit === "client") return explicit;
+    var src = (params.get("utm_source") || "").toLowerCase();
+    if (STYLIST_UTM_RE.test(src)) return "stylist";
+    return "client";
+  }
+
+  function filterOutfits(outfits, occasionFilter, selectedPieceId) {
+    return outfits.filter(function (o) {
+      var occasionOk = !occasionFilter || occasionFilter === "all" || o.tags.indexOf(occasionFilter) !== -1;
+      var pieceOk = !selectedPieceId || o.ids.indexOf(selectedPieceId) !== -1;
+      return occasionOk && pieceOk;
+    });
+  }
+
+  function countLooksWithPiece(outfits, pieceId) {
+    var count = 0;
+    for (var i = 0; i < outfits.length; i++) {
+      if (outfits[i].ids.indexOf(pieceId) !== -1) count += 1;
+    }
+    return count;
+  }
+
+  function buildAffiliateUrl(storeName, itemName, isReplacement) {
+    var store = String(storeName || "shop").toLowerCase();
+    var query = encodeURIComponent(itemName || "capsule piece");
+    var base = "https://www.google.com/search?q=" + encodeURIComponent(storeName + " " + itemName);
+    if (store.indexOf("massimo") !== -1) {
+      base = "https://www.massimodutti.com/search?q=" + query;
+    } else if (store.indexOf("zara") !== -1) {
+      base = "https://www.zara.com/search?searchTerm=" + query;
+    } else if (store.indexOf("cos") !== -1) {
+      base = "https://www.cos.com/en/search.html?q=" + query;
+    } else if (store.indexOf("arket") !== -1) {
+      base = "https://www.arket.com/en/search.html?q=" + query;
+    } else if (store.indexOf("mango") !== -1) {
+      base = "https://shop.mango.com/search?kw=" + query;
+    } else if (store.indexOf("everlane") !== -1) {
+      base = "https://www.everlane.com/search?q=" + query;
+    } else if (store.indexOf("vagabond") !== -1) {
+      base = "https://www.vagabond.com/search/?q=" + query;
+    } else if (store.indexOf("pol") !== -1) {
+      base = "https://eng.polene-paris.com/search?q=" + query;
+    } else if (store.indexOf("reserved") !== -1) {
+      base = "https://www.reserved.com/pl/pl/catalogsearch/result/?q=" + query;
+    } else if (store.indexOf("answear") !== -1) {
+      base = "https://answear.com/s?q=" + query;
+    } else if (store.indexOf("kazar") !== -1) {
+      base = "https://kazar.com/catalogsearch/result/?q=" + query;
+    }
+    var sep = base.indexOf("?") === -1 ? "?" : "&";
+    var tag = isReplacement ? "stylist_replaced_live" : "stylist_affiliate_demo";
+    return base + sep + "utm_source=capsulefolio_demo&ref=" + tag;
+  }
+
+  return {
+    resolveInitialLang: resolveInitialLang,
+    resolveInitialMode: resolveInitialMode,
+    filterOutfits: filterOutfits,
+    countLooksWithPiece: countLooksWithPiece,
+    buildAffiliateUrl: buildAffiliateUrl
+  };
+});

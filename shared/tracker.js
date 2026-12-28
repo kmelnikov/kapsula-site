@@ -50,7 +50,11 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         }).catch(function () {});
-      } catch (e) {}
+      } catch (e) {
+        if (typeof console !== "undefined" && console.warn) {
+          console.warn("[capsulefolio] telemetry dispatch failed:", e && e.message ? e.message : e);
+        }
+      }
     }
     return payload;
   }
@@ -94,9 +98,14 @@
       });
       document.querySelectorAll("a[data-lang-link]").forEach(function (link) {
         var rawHref = link.getAttribute("href") || "";
-        var baseHref = rawHref.split("?")[0];
-        link.setAttribute("href", baseHref + "?lang=" + lang);
+        var hashParts = rawHref.split("#");
+        var baseHref = hashParts[0].split("?")[0];
+        var suffix = hashParts.length > 1 ? "#" + hashParts[1] : "";
+        link.setAttribute("href", baseHref + "?lang=" + lang + suffix);
       });
+      if (typeof document.dispatchEvent === "function") {
+        document.dispatchEvent(new CustomEvent("kapsula:lang", { detail: { lang: lang } }));
+      }
     }
 
     var initial = params.get("lang") === "pl" ? "pl" : document.documentElement.getAttribute("lang") || "en";
@@ -106,6 +115,15 @@
       b.addEventListener("click", function () {
         var next = b.getAttribute("data-set-lang");
         applyLang(next);
+        try {
+          var nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("lang", next);
+          window.history.replaceState(null, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+        } catch (e) {
+          if (typeof console !== "undefined" && console.warn) {
+            console.warn("[capsulefolio] URL lang sync skipped:", e && e.message ? e.message : e);
+          }
+        }
         track("lang_toggle", { next_lang: next });
       });
     });

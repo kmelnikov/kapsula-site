@@ -1,37 +1,38 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CapsuleFolio · Living Lookbook instead of static Canva PDF</title>
-  <meta name="description" content="Interactive Living Capsule demo for personal stylists & capsule guide creators: fix sold-out Zara/COS links for all buyers in 1 click." />
+  <meta name="description" content="Interactive Living Capsule demo for personal stylists & capsule guide creators: tap any piece to filter looks and fix sold-out links for all buyers in 1 click." />
   <link rel="canonical" href="https://capsulefolio.com/demo/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CapsuleFolio · Living Lookbook instead of static Canva PDF" />
-  <meta property="og:description" content="Import your finished Canva PDF. Fix sold-out Zara or COS links across every buyer in 1 click while keeping 100% of your affiliate tags." />
+  <meta property="og:description" content="Import your finished Canva PDF. Tap one piece to filter matching looks and fix sold-out links across every buyer in 1 click while keeping 100% of your affiliate tags." />
   <meta property="og:url" content="https://capsulefolio.com/demo/" />
   <meta property="og:image" content="https://capsulefolio.com/assets/atelier_today_light.jpg" />
   <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="../shared/sandbox.css" />
 </head>
 <body data-arm="demo">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="../"><span class="brand-dot"></span>CapsuleFolio <span id="brand-sub" style="font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:600;">dla stylistek</span></a>
+      <a id="demo-brand-link" class="brand" href="../?lang=en"><span class="brand-dot"></span>CapsuleFolio <span id="brand-sub" style="font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:600;">for stylists</span></a>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-demo-lang="en">EN</button>
-          <button type="button" class="lang-btn active" data-demo-lang="pl">PL</button>
+          <button type="button" class="lang-btn active" data-demo-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-demo-lang="pl">PL</button>
         </div>
         <div class="mode-bar" role="tablist" aria-label="View mode">
-          <button type="button" class="mode-btn active" data-mode="client" id="btn-mode-client">Tryb klientki</button>
-          <button type="button" class="mode-btn stylist" data-mode="stylist" id="btn-mode-stylist">Tryb stylistki ✦</button>
+          <button type="button" class="mode-btn active" data-mode="client" id="btn-mode-client">Client view</button>
+          <button type="button" class="mode-btn stylist" data-mode="stylist" id="btn-mode-stylist">Stylist mode ✦</button>
         </div>
       </div>
     </header>
 
     <section class="section" style="padding-bottom:18px;">
-      <span id="demo-eyebrow" class="eyebrow cognac">Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji</span>
-      <h1 id="demo-title">Studio Anna Kowalska · Kapsuła Jesień–Zima</h1>
+      <span id="demo-eyebrow" class="eyebrow cognac">Live demo from Canva PDF import · Zero app install for clients</span>
+      <h1 id="demo-title">Claire Vance Studio · Autumn–Winter Capsule</h1>
       <p id="demo-lead" class="lead" style="margin-bottom:14px;"></p>
 
       <div id="dead-link-banner" class="alert-banner hidden-client">
@@ -46,18 +47,23 @@
         <p id="mode-tip" class="note" style="color:var(--ink);"></p>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <span id="utm-note" class="note"></span>
-          <a id="jump-pilot-link" href="#pilot-form" class="btn btn-outline" style="padding:5px 12px;min-height:32px;font-size:12px;" data-track-cta="jump_pilot_form">Przetestuj na swoim PDF ↓</a>
+          <a id="jump-pilot-link" href="#pilot-form" class="btn btn-outline" style="padding:5px 12px;min-height:32px;font-size:12px;" data-track-cta="jump_pilot_form">Test on my PDF ↓</a>
         </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-        <h2 id="items-heading">Elementy kapsuły (8 szt.)</h2>
+        <h2 id="items-heading">Capsule pieces (8 items)</h2>
+        <span id="tap-filter-hint" class="note"></span>
       </div>
       <div id="items-grid" class="items-grid"></div>
     </section>
 
-    <section class="section" style="padding-top:10px;">
-      <h2 id="outfits-heading">Gotowe zestawy (filtruj okazją i pogodą)</h2>
+    <section class="section" id="outfits-section" style="padding-top:10px;">
+      <h2 id="outfits-heading">Shoppable outfits (filter by piece or occasion)</h2>
+      <div id="piece-filter-bar" class="piece-filter-bar">
+        <span id="piece-filter-text"></span>
+        <button type="button" id="clear-piece-filter" class="btn btn-outline" style="padding:4px 12px;min-height:30px;font-size:12px;"></button>
+      </div>
       <div class="chip-row" id="occasion-filters"></div>
       <div id="outfit-grid" class="outfit-grid"></div>
     </section>
@@ -97,27 +103,47 @@
 
     <footer class="footer">
       <span id="footer-brand"></span>
-      <span>hello@capsulefolio.com</span>
+      <span class="footer-links">
+        <a id="demo-privacy-link" href="../privacy/?lang=en">Privacy</a> ·
+        <a href="mailto:hello@capsulefolio.com">hello@capsulefolio.com</a>
+      </span>
     </footer>
   </div>
 
   <script src="../shared/config.js"></script>
   <script src="../shared/tracker.js"></script>
+  <script src="../shared/demo_core.js"></script>
   <script>
     (function () {
+      var core = window.CapsuleDemoCore;
       var params = new URLSearchParams(window.location.search);
-      var lang = params.get("lang") === "en" ? "en" : "pl";
-      function resolveInitialMode(sp) {
-        var explicit = (sp.get("mode") || "").toLowerCase();
-        if (explicit === "stylist" || explicit === "client") return explicit;
-        var src = (sp.get("utm_source") || "").toLowerCase();
-        if (/^(outreach|ig_ads|ig_dm|ig_bio|pl_buyer)/.test(src)) return "stylist";
-        return "client";
-      }
-      var mode = resolveInitialMode(params);
+      var lang = core.resolveInitialLang(params);
+      var mode = core.resolveInitialMode(params);
       var zaraReplaced = false;
       var activeFilter = "all";
+      var selectedPieceId = null;
       var clientSwappedIds = {};
+      var customPhotos = {};
+
+      var GARMENT_PHOTOS = {
+        coat: "../assets/garments/coat-alt.png?v=4",
+        coatReplacement: "../assets/garments/coat.png?v=4",
+        blazer: "../assets/garments/blazer.png?v=4",
+        sweater: "../assets/garments/sweater.png?v=4",
+        shirt: "../assets/garments/shirt.png?v=4",
+        trousers: "../assets/garments/trousers.png?v=4",
+        jeans: "../assets/garments/jeans.png?v=4",
+        boots: "../assets/garments/boots.png?v=4",
+        bag: "../assets/garments/bag.png?v=4"
+      };
+
+      var OWN_ALT_PHOTOS = {
+        coat: "../assets/garments/coat.png?v=4",
+        boots: "../assets/garments/sneakers.png?v=4",
+        trousers: "../assets/garments/jeans.png?v=4",
+        jeans: "../assets/garments/trousers.png?v=4",
+        blazer: "../assets/garments/dress.png?v=4"
+      };
 
       var COPY = {
         pl: {
@@ -126,10 +152,16 @@
           modeStylist: "Tryb stylistki ✦",
           eyebrow: "Przykładowy lookbook z importu PDF z Canvy · Zero instalacji aplikacji",
           title: "Studio Anna Kowalska · Kapsuła Jesień–Zima",
-          lead: "Twoje logo, Twoja estetyka i <strong>100% Twoich linków afiliacyjnych</strong>. Klientka otwiera zwykły link w przeglądarce, a Ty naprawiasz wyprzedane linki u wszystkich kupujących naraz.",
+          lead: "Twoje logo, Twoja estetyka i <strong>100% Twoich linków afiliacyjnych</strong>. Klientka tapuje jedną rzecz, by zobaczyć pasujące zestawy, a Ty naprawiasz wyprzedane linki u wszystkich kupujących naraz.",
           itemsHeading: "Elementy kapsuły (8 szt.)",
+          tapHint: "Kliknij zdjęcie rzeczy, aby przefiltrować zestawy poniżej",
           utmNote: "Wszystkie linki zachowują Twój kod afiliacyjny (UTM / Awin / ShopMy)",
-          outfitsHeading: "Gotowe zestawy (filtruj okazją i pogodą)",
+          outfitsHeading: "Zestawy do kupienia (filtruj rzeczą lub okazją)",
+          looksWord: "zest.",
+          filterBannerPrefix: "Pokazuję zestawy z rzeczą: ",
+          filterBannerClear: "Pokaż wszystkie ×",
+          shopCta: "Sklep",
+          uploadOwn: "Wgraj własne zdjęcie (lokalnie)",
           filters: [
             { id: "all", label: "Wszystkie (6)" },
             { id: "biuro", label: "Biuro" },
@@ -140,23 +172,21 @@
           bannerDeadDesc: "420 klientek, które kupiły ten PDF, klika teraz w martwy link. Zamiast wysyłać poprawiony plik, podmień produkt jednym kliknięciem:",
           bannerDeadBtn: "Podmień u 420 klientek (1 klik) →",
           bannerOkTitle: "✓ Zaktualizowano u 420 klientek na żywo (0 ponownych wysyłek PDF)",
-          bannerOkDesc: "Trencz Zara został podmieniony na dostępny Trencz Massimo Dutti we wszystkich 4 zestawach. Twój link afiliacyjny zarabia dalej.",
+          bannerOkDesc: "Beżowy trencz Zara został podmieniony na dostępny Płaszcz wełniany Massimo Dutti we wszystkich 4 zestawach. Twój link afiliacyjny zarabia dalej.",
           bannerOkBtn: "Cofnij demo",
-          tipStylist: "<strong>Tryb stylistki:</strong> monitorujemy linki w Twoim PDF. Kliknij <em>„Podmień u 420 klientek”</em>, a zmiana natychmiast pojawi się w każdym udostępnionym linku.",
-          tipClient: "<strong>Widok klientki:</strong> klientka nie musi zakładać konta ani instalować aplikacji. Kliknij <em>„Podstaw swoją rzecz”</em>, aby przymierzyć własne ubrania do Twojej kapsuły.",
+          tipStylist: "<strong>Tryb stylistki:</strong> kliknij <em>„Podmień u 420 klientek”</em>, a zmiana natychmiast pojawi się w każdym udostępnionym linku. Tapnij rzecz, by przefiltrować zestawy.",
+          tipClient: "<strong>Widok klientki:</strong> tapnij dowolną rzecz, by odfiltrować zestawy z nią, lub kliknij <em>„Podstaw swoją rzecz”</em> i wgraj własne zdjęcie (zostaje w przeglądarce).",
           badgeDead: "Wyprzedany · 404",
-          badgeOk: "Dostępny",
           badgeUpdated: "Zaktualizowano ✓",
           badgeMine: "Twoja rzecz",
-          storeAff: "link afiliacyjny",
           storeMine: "Z Twojej szafy (offline)",
           priceMine: "Już masz",
           btnSwapZara: "Podmień u 420 klientek",
-          noteVerified: "Link zweryfikowany · UTM aktywny",
+          noteVerified: "Link aktywny · Twój UTM",
           btnClientSwap: "Podstaw swoją rzecz",
-          btnClientBack: "Wróć do produktu ze sklepu",
-          replacementName: "Trencz wełniany (zamiennik)",
-          replacementStore: "Massimo Dutti · Twój UTM",
+          btnClientBack: "Wróć do wyboru stylistki",
+          replacementName: "Płaszcz wełniany grafitowy",
+          replacementStore: "Massimo Dutti",
           replacementPrice: "549 zł",
           pilotEyebrow: "Pilotaż PL · Pierwszy PDF gratis",
           pilotTitle: "Przerobię Twój gotowy PDF z Canvy na taką żywą kapsułę w 24h",
@@ -178,16 +208,17 @@
           succTitle: "Zgłoszenie przyjęte!",
           succDesc: "Odezwę się z krótką instrukcją, gdzie podesłać plik PDF. Pierwszą żywą kapsułę dostaniesz w ciągu 24 godzin.",
           succMailto: "Wyślij plik PDF e-mailem (1 klik)",
-          footerBrand: "CapsuleFolio · 0 cookies · RODO art. 13: kontakt wyłącznie do pilotażu PDF (hello@capsulefolio.com)",
+          privacyLabel: "Prywatność",
+          footerBrand: "CapsuleFolio · Tworzone w Krakowie · 0 cookies · RODO art. 13",
           items: [
-            { id: "coat", name: "Trencz beżowy", store: "Zara", price: "399 zł", color: "#CBB69B", dead: true, ownName: "Mój oliwkowy płaszcz", ownColor: "#5D664B" },
-            { id: "blazer", name: "Marynarka wełniana", store: "Massimo Dutti", price: "699 zł", color: "#2D3135", dead: false, ownName: "Moja czarna marynarka", ownColor: "#1F2124" },
-            { id: "sweater", name: "Sweter z merynosa", store: "COS", price: "420 zł", color: "#24344D", dead: false, ownName: "Mój kremowy golf", ownColor: "#EAE3D2" },
-            { id: "shirt", name: "Koszula popelinowa", store: "Reserved", price: "159 zł", color: "#F3F0E8", dead: false, ownName: "Moja biała koszula", ownColor: "#FFFFFF" },
-            { id: "trousers", name: "Spodnie z kantem", store: "Answear", price: "299 zł", color: "#B8A58B", dead: false, ownName: "Moje ciemne jeansy", ownColor: "#2C3E57" },
-            { id: "jeans", name: "Proste jeansy", store: "Mango", price: "199 zł", color: "#355070", dead: false, ownName: "Moje czarne spodnie", ownColor: "#232528" },
-            { id: "boots", name: "Botki skórzane", store: "Kazar", price: "649 zł", color: "#232528", dead: false, ownName: "Moje mokasyny", ownColor: "#5A3D2E" },
-            { id: "bag", name: "Torba shopper", store: "Reserved", price: "179 zł", color: "#6B4C3B", dead: false, ownName: "Moja torebka", ownColor: "#3A2D28" }
+            { id: "coat", name: "Trencz beżowy", store: "Zara", price: "399 zł", dead: true, ownName: "Mój grafitowy płaszcz" },
+            { id: "blazer", name: "Marynarka wełniana", store: "Massimo Dutti", price: "699 zł", dead: false, ownName: "Moja sukienka bazowa" },
+            { id: "sweater", name: "Sweter z merynosa", store: "COS", price: "420 zł", dead: false, ownName: "Mój własny sweter" },
+            { id: "shirt", name: "Koszula popelinowa", store: "Reserved", price: "159 zł", dead: false, ownName: "Moja biała koszula" },
+            { id: "trousers", name: "Spodnie z kantem", store: "Answear", price: "299 zł", dead: false, ownName: "Moje ciemne jeansy" },
+            { id: "jeans", name: "Proste jeansy", store: "Mango", price: "199 zł", dead: false, ownName: "Moje spodnie z kantem" },
+            { id: "boots", name: "Botki skórzane", store: "Kazar", price: "649 zł", dead: false, ownName: "Moje jasne sneakersy" },
+            { id: "bag", name: "Torba shopper", store: "Reserved", price: "179 zł", dead: false, ownName: "Moja torebka" }
           ],
           outfits: [
             { title: "Zestaw 01 · Spotkanie w biurze", tags: ["biuro"], note: "Klasyczna baza + 100% aktywnych linków", ids: ["coat", "shirt", "trousers", "boots"] },
@@ -204,10 +235,16 @@
           modeStylist: "Stylist mode ✦",
           eyebrow: "Live demo from Canva PDF import · Zero app install for clients",
           title: "Claire Vance Studio · Autumn–Winter Capsule",
-          lead: "Your branding, your curation, and <strong>100% of your affiliate links (ShopMy / LTK / Awin)</strong>. Clients open one clean web link, and you fix sold-out products for every buyer in 1 click.",
+          lead: "Your branding, your curation, and <strong>100% of your affiliate links (ShopMy / LTK / Awin)</strong>. Buyers tap any piece to filter matching looks, and you fix sold-out links for every buyer in 1 click.",
           itemsHeading: "Capsule pieces (8 items)",
+          tapHint: "Tap any garment photo to filter matching outfits below",
           utmNote: "100% of your affiliate tags & ShopMy/LTK links stay untouched",
-          outfitsHeading: "Shoppable outfits (filter by occasion & weather)",
+          outfitsHeading: "Shoppable outfits (filter by piece or occasion)",
+          looksWord: "looks",
+          filterBannerPrefix: "Showing outfits with: ",
+          filterBannerClear: "Show all ×",
+          shopCta: "Shop",
+          uploadOwn: "Use my photo (stays local)",
           filters: [
             { id: "all", label: "All (6)" },
             { id: "biuro", label: "Office" },
@@ -218,23 +255,21 @@
           bannerDeadDesc: "420 guide buyers are hitting a dead page right now. Instead of editing Canva and emailing a new PDF, swap it live everywhere:",
           bannerDeadBtn: "Swap for all 420 buyers (1 click) →",
           bannerOkTitle: "✓ Updated live for all 420 buyers (0 PDF re-uploads)",
-          bannerOkDesc: "Zara Trench replaced with in-stock Massimo Dutti Trench across all 4 outfits. Your affiliate link keeps earning.",
+          bannerOkDesc: "Beige Zara Trench replaced with in-stock Charcoal Wool Overcoat (Massimo Dutti) across all 4 outfits. Your affiliate link keeps earning.",
           bannerOkBtn: "Reset demo",
-          tipStylist: "<strong>Stylist mode:</strong> CapsuleFolio watches your PDF links for 404/sold-out status. Click <em>“Swap for all 420 buyers”</em> to update every shared link instantly.",
-          tipClient: "<strong>Client view:</strong> Zero login, zero mandatory app download. Click <em>“Swap with my own”</em> on any piece to see how clients mix your capsule with clothes they already own.",
+          tipStylist: "<strong>Stylist mode:</strong> click <em>“Swap for all 420 buyers”</em> to update every shared link instantly. Tap any piece below to filter matching looks.",
+          tipClient: "<strong>Client view:</strong> tap any piece to filter matching looks, or click <em>“Swap with my own”</em> to test an alternative piece or upload your own closet photo locally.",
           badgeDead: "Sold out · 404",
-          badgeOk: "In stock",
           badgeUpdated: "Updated live ✓",
           badgeMine: "Own piece",
-          storeAff: "affiliate link",
           storeMine: "From your closet (offline)",
           priceMine: "Owned",
           btnSwapZara: "Swap for 420 buyers",
           noteVerified: "Link verified · Affiliate active",
           btnClientSwap: "Swap with my own",
           btnClientBack: "Back to stylist pick",
-          replacementName: "Wool Trench (Replacement)",
-          replacementStore: "Massimo Dutti · Your ShopMy",
+          replacementName: "Charcoal Wool Overcoat",
+          replacementStore: "Massimo Dutti",
           replacementPrice: "$189",
           pilotEyebrow: "Founder Pilot · First PDF Free",
           pilotTitle: "I'll turn your existing Canva PDF into a Living Capsule in 24h — free",
@@ -257,16 +292,17 @@
           succTitle: "Request received!",
           succDesc: "I'll reach out shortly with a private upload link for your PDF. You'll receive your live interactive capsule within 24 hours.",
           succMailto: "Send PDF by Email (1 click)",
-          footerBrand: "CapsuleFolio · 0 cookies · GDPR art. 13: contact used solely for your PDF pilot (hello@capsulefolio.com)",
+          privacyLabel: "Privacy",
+          footerBrand: "CapsuleFolio · Built in Krakow · 0 cookies · GDPR art. 13",
           items: [
-            { id: "coat", name: "Beige Trench Coat", store: "Zara", price: "$129", color: "#CBB69B", dead: true, ownName: "My Olive Trench", ownColor: "#5D664B" },
-            { id: "blazer", name: "Tailored Wool Blazer", store: "Massimo Dutti", price: "$229", color: "#2D3135", dead: false, ownName: "My Black Blazer", ownColor: "#1F2124" },
-            { id: "sweater", name: "Merino Crewneck", store: "COS", price: "$115", color: "#24344D", dead: false, ownName: "My Cream Knit", ownColor: "#EAE3D2" },
-            { id: "shirt", name: "Poplin Oxford Shirt", store: "Arket", price: "$79", color: "#F3F0E8", dead: false, ownName: "My White Shirt", ownColor: "#FFFFFF" },
-            { id: "trousers", name: "Pleated Trousers", store: "Mango", price: "$89", color: "#B8A58B", dead: false, ownName: "My Dark Jeans", ownColor: "#2C3E57" },
-            { id: "jeans", name: "Straight Selvedge", store: "Everlane", price: "$118", color: "#355070", dead: false, ownName: "My Black Trousers", ownColor: "#232528" },
-            { id: "boots", name: "Leather Chelsea Boots", store: "Vagabond", price: "$185", color: "#232528", dead: false, ownName: "My Loafers", ownColor: "#5A3D2E" },
-            { id: "bag", name: "Structured Tote", store: "Polène", price: "$380", color: "#6B4C3B", dead: false, ownName: "My Shoulder Bag", ownColor: "#3A2D28" }
+            { id: "coat", name: "Beige Trench Coat", store: "Zara", price: "$129", dead: true, ownName: "My Charcoal Overcoat" },
+            { id: "blazer", name: "Tailored Wool Blazer", store: "Massimo Dutti", price: "$229", dead: false, ownName: "My Minimal Midi Dress" },
+            { id: "sweater", name: "Merino Crewneck", store: "COS", price: "$115", dead: false, ownName: "My Own Knit" },
+            { id: "shirt", name: "Poplin Oxford Shirt", store: "Arket", price: "$79", dead: false, ownName: "My White Shirt" },
+            { id: "trousers", name: "Pleated Trousers", store: "Mango", price: "$89", dead: false, ownName: "My Dark Jeans" },
+            { id: "jeans", name: "Straight Selvedge", store: "Everlane", price: "$118", dead: false, ownName: "My Tailored Trousers" },
+            { id: "boots", name: "Leather Chelsea Boots", store: "Vagabond", price: "$185", dead: false, ownName: "My Linen Sneakers" },
+            { id: "bag", name: "Structured Tote", store: "Polène", price: "$380", dead: false, ownName: "My Daily Bag" }
           ],
           outfits: [
             { title: "Look 01 · Client Meeting", tags: ["biuro"], note: "Clean tailored base + 100% live links", ids: ["coat", "shirt", "trousers", "boots"] },
@@ -279,12 +315,21 @@
         }
       };
 
+      function syncLangLinks() {
+        var c = COPY[lang];
+        document.getElementById("demo-brand-link").setAttribute("href", "../?lang=" + lang);
+        var priv = document.getElementById("demo-privacy-link");
+        priv.setAttribute("href", "../privacy/?lang=" + lang);
+        priv.textContent = c.privacyLabel;
+      }
+
       function renderStaticCopy() {
         var c = COPY[lang];
         document.documentElement.setAttribute("lang", lang);
         document.querySelectorAll("[data-demo-lang]").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-demo-lang") === lang);
         });
+        syncLangLinks();
         document.getElementById("brand-sub").textContent = c.brandSub;
         document.getElementById("btn-mode-client").textContent = c.modeClient;
         document.getElementById("btn-mode-stylist").textContent = c.modeStylist;
@@ -292,10 +337,11 @@
         document.getElementById("demo-title").textContent = c.title;
         document.getElementById("demo-lead").innerHTML = c.lead;
         document.getElementById("items-heading").textContent = c.itemsHeading;
+        document.getElementById("tap-filter-hint").textContent = c.tapHint;
         document.getElementById("utm-note").textContent = c.utmNote;
-        var jumpLink = document.getElementById("jump-pilot-link");
-        if (jumpLink) jumpLink.textContent = lang === "pl" ? "Przetestuj na swoim PDF ↓" : "Test on my PDF ↓";
+        document.getElementById("jump-pilot-link").textContent = lang === "pl" ? "Przetestuj na swoim PDF ↓" : "Test on my PDF ↓";
         document.getElementById("outfits-heading").textContent = c.outfitsHeading;
+        document.getElementById("clear-piece-filter").textContent = c.filterBannerClear;
         document.getElementById("pilot-eyebrow").textContent = c.pilotEyebrow;
         document.getElementById("pilot-title").textContent = c.pilotTitle;
         document.getElementById("pilot-note").textContent = c.pilotNote;
@@ -312,49 +358,44 @@
         document.getElementById("segment-pills").innerHTML = c.segments.map(function (s, i) {
           return '<label class="pill-choice"><input type="radio" name="segment" value="' + s.val + '"' + (i === 0 ? " checked" : "") + ' /><span>' + s.label + '</span></label>';
         }).join("");
-
         document.getElementById("plan-pills").innerHTML = c.plans.map(function (p, i) {
           return '<label class="pill-choice"><input type="radio" name="plan" value="' + p.val + '"' + (i === 0 ? " checked" : "") + ' /><span>' + p.label + '</span></label>';
         }).join("");
-
         document.getElementById("occasion-filters").innerHTML = c.filters.map(function (f) {
           return '<button type="button" class="filter-chip ' + (activeFilter === f.id ? "active" : "") + '" data-filter="' + f.id + '">' + f.label + '</button>';
         }).join("");
       }
 
-      var GARMENT_PHOTOS = {
-        coat: "../assets/garments/coat.png?v=3",
-        coatAlt: "../assets/garments/coat-alt.png?v=3",
-        blazer: "../assets/garments/blazer.png?v=3",
-        sweater: "../assets/garments/sweater.png?v=3",
-        shirt: "../assets/garments/shirt.png?v=3",
-        trousers: "../assets/garments/trousers.png?v=3",
-        jeans: "../assets/garments/jeans.png?v=3",
-        boots: "../assets/garments/boots.png?v=3",
-        bag: "../assets/garments/bag.png?v=3"
-      };
-
       function getItemDisplay(it) {
         var c = COPY[lang];
         var basePhoto = GARMENT_PHOTOS[it.id] || "";
         if (it.id === "coat" && zaraReplaced) {
-          return { name: c.replacementName, store: c.replacementStore, price: c.replacementPrice, color: "#BDA487", photo: GARMENT_PHOTOS.coatAlt, isOwn: false, status: c.badgeUpdated, statusClass: "", cardClass: "swapped", showBadge: true };
+          return {
+            name: c.replacementName, store: c.replacementStore, price: c.replacementPrice,
+            photo: GARMENT_PHOTOS.coatReplacement, ownTint: false, isOwn: false, isDead: false,
+            status: c.badgeUpdated, statusClass: "", cardClass: "swapped", showBadge: true,
+            shopUrl: core.buildAffiliateUrl(c.replacementStore, c.replacementName, true)
+          };
         }
         if (clientSwappedIds[it.id]) {
-          return { name: it.ownName, store: c.storeMine, price: c.priceMine, color: it.ownColor, photo: basePhoto, isOwn: true, status: c.badgeMine, statusClass: "mine", cardClass: "swapped", showBadge: true };
+          var customSrc = customPhotos[it.id];
+          var altSrc = OWN_ALT_PHOTOS[it.id];
+          return {
+            name: it.ownName, store: c.storeMine, price: c.priceMine,
+            photo: customSrc || altSrc || basePhoto,
+            ownTint: !customSrc && !altSrc, isOwn: true, isDead: false,
+            status: c.badgeMine, statusClass: "mine", cardClass: "swapped", showBadge: true,
+            shopUrl: ""
+          };
         }
-        var showDead = it.dead && mode === "stylist";
+        var isDead = it.dead && !zaraReplaced;
+        var showDead = isDead && mode === "stylist";
         return {
-          name: it.name,
-          store: it.store + " · " + c.storeAff,
-          price: it.price,
-          color: it.color,
-          photo: basePhoto,
-          isOwn: false,
-          status: showDead ? c.badgeDead : c.badgeOk,
-          statusClass: showDead ? "dead" : "",
-          cardClass: showDead ? "sold-out" : "",
-          showBadge: showDead
+          name: it.name, store: it.store, price: it.price,
+          photo: basePhoto, ownTint: false, isOwn: false, isDead: isDead,
+          status: showDead ? c.badgeDead : "", statusClass: showDead ? "dead" : "",
+          cardClass: showDead ? "sold-out" : "", showBadge: showDead,
+          shopUrl: isDead ? "" : core.buildAffiliateUrl(it.store, it.name, false)
         };
       }
 
@@ -363,33 +404,52 @@
         var grid = document.getElementById("items-grid");
         grid.innerHTML = c.items.map(function (it) {
           var d = getItemDisplay(it);
-          var actionBtn = mode === "stylist"
+          var lookCount = core.countLooksWithPiece(c.outfits, it.id);
+          var isSelected = selectedPieceId === it.id;
+          var shopLinkHtml = d.shopUrl
+            ? '<a class="shop-aff-link" href="' + d.shopUrl + '" target="_blank" rel="noopener noreferrer" data-shop-link="' + it.id + '"><span>' + c.shopCta + ' ' + d.store + ' · ' + d.price + '</span><span>↗</span></a>'
+            : '';
+
+          var actionHtml = mode === "stylist"
             ? (it.id === "coat" && !zaraReplaced
-                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;min-height:38px;font-size:12px;" data-action="swap-zara">' + c.btnSwapZara + '</button>'
-                : '<span class="note" style="font-size:12px;padding:0 6px 4px;">' + c.noteVerified + '</span>')
-            : '<button type="button" class="btn btn-outline" style="padding:7px 10px;min-height:38px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
+                ? '<button type="button" class="btn btn-accent" style="padding:7px 10px;min-height:36px;font-size:12px;" data-action="swap-zara">' + c.btnSwapZara + '</button>'
+                : shopLinkHtml + '<span class="note" style="font-size:11px;padding:0 4px;">' + c.noteVerified + '</span>')
+            : shopLinkHtml +
+              '<button type="button" class="btn btn-outline" style="padding:6px 9px;min-height:34px;font-size:12px;" data-action="client-swap" data-id="' + it.id + '">' +
                 (clientSwappedIds[it.id] ? c.btnClientBack : c.btnClientSwap) +
-              '</button>';
+              '</button>' +
+              (clientSwappedIds[it.id]
+                ? '<label class="upload-own-label">' + c.uploadOwn + '<input type="file" accept="image/*" data-upload-id="' + it.id + '" /></label>'
+                : '');
 
           return (
-            '<div class="garment-card ' + d.cardClass + '">' +
-              '<div class="garment-art">' +
+            '<div class="garment-card ' + d.cardClass + (isSelected ? " piece-selected" : "") + '">' +
+              '<div class="garment-art is-clickable" role="button" tabindex="0" data-filter-piece="' + it.id + '">' +
                 (d.showBadge ? '<span class="status-badge ' + d.statusClass + '">' + d.status + '</span>' : '') +
-                '<img class="garment-photo" src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
-                (d.isOwn ? '<span class="own-swatch-pill" style="background:' + d.color + ';" title="' + d.name + '"></span>' : '') +
+                '<img class="garment-photo' + (d.ownTint ? " own-tinted" : "") + '" src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
+                '<span class="looks-pill">' + lookCount + ' ' + c.looksWord + '</span>' +
               '</div>' +
               '<div class="garment-meta">' +
-                '<div class="garment-name">' + d.name + '</div>' +
-                '<div class="note" style="font-size:12px;">' + d.store + ' · ' + d.price + '</div>' +
+                '<div class="garment-name" data-filter-piece="' + it.id + '" style="cursor:pointer;">' + d.name + '</div>' +
+                '<div class="note" style="font-size:11.5px;">' + d.store + ' · ' + d.price + '</div>' +
               '</div>' +
-              actionBtn +
+              '<div class="garment-actions">' + actionHtml + '</div>' +
             '</div>'
           );
         }).join("");
 
-        var visible = c.outfits.filter(function (o) {
-          return activeFilter === "all" || o.tags.indexOf(activeFilter) !== -1;
-        });
+        var visible = core.filterOutfits(c.outfits, activeFilter, selectedPieceId);
+        var filterBar = document.getElementById("piece-filter-bar");
+        if (selectedPieceId) {
+          var selItem = c.items.find(function (x) { return x.id === selectedPieceId; });
+          var selDisp = selItem ? getItemDisplay(selItem) : null;
+          document.getElementById("piece-filter-text").textContent =
+            c.filterBannerPrefix + (selDisp ? selDisp.name : selectedPieceId) + " (" + visible.length + " / " + c.outfits.length + ")";
+          filterBar.classList.add("visible");
+        } else {
+          filterBar.classList.remove("visible");
+        }
+
         document.getElementById("outfit-grid").innerHTML = visible.map(function (o, idx) {
           var labels = [];
           var tiles = o.ids.map(function (id, pos) {
@@ -399,7 +459,7 @@
             var cls = pos === 0 ? "hero-piece" : (pos === 3 && o.ids.length === 4 ? "span-bottom" : "");
             return (
               '<div class="mini-tile ' + cls + ' ' + d.cardClass + '" title="' + d.name + '">' +
-                '<img src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
+                '<img class="' + (d.ownTint ? "own-tinted" : "") + '" src="' + d.photo + '" alt="' + d.name + '" loading="lazy" />' +
               '</div>'
             );
           }).join("");
@@ -435,7 +495,6 @@
           bBtn.textContent = c.bannerDeadBtn;
           bBtn.className = "btn btn-accent";
         }
-
         document.getElementById("mode-tip").innerHTML = mode === "stylist" ? c.tipStylist : c.tipClient;
       }
 
@@ -446,28 +505,56 @@
         renderDynamic();
       });
 
+      document.getElementById("clear-piece-filter").addEventListener("click", function () {
+        selectedPieceId = null;
+        renderDynamic();
+      });
+
       document.getElementById("items-grid").addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-action]");
-        if (!btn) {
-          var card = e.target.closest(".garment-card");
-          if (card && window.KapsulaTrackOnce) {
-            window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", { intent_source: "garment_card", mode: mode, lang: lang });
+        var shopLink = e.target.closest("a[data-shop-link]");
+        if (shopLink) {
+          if (window.KapsulaTrackOnce) {
+            window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", { intent_source: "affiliate_shop_link", item_id: shopLink.getAttribute("data-shop-link"), lang: lang });
           }
           return;
         }
-        var act = btn.getAttribute("data-action");
-        if (act === "swap-zara") {
-          zaraReplaced = true;
-          if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: true, lang: lang });
-          if (window.KapsulaTrackOnce) window.KapsulaTrackOnce("stylist_cta", "stylist_cta_click", { intent_source: "card_swap_zara", lang: lang });
-          renderDynamic();
-        } else if (act === "client-swap") {
-          var id = btn.getAttribute("data-id");
-          clientSwappedIds[id] = !clientSwappedIds[id];
-          if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id], lang: lang });
-          if (window.KapsulaTrackOnce) window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", { intent_source: "client_swap", item_id: id, lang: lang });
+        var btn = e.target.closest("button[data-action]");
+        if (btn) {
+          var act = btn.getAttribute("data-action");
+          if (act === "swap-zara") {
+            zaraReplaced = true;
+            if (window.KapsulaTrack) window.KapsulaTrack("demo_swap_click", { replaced: true, lang: lang });
+            if (window.KapsulaTrackOnce) window.KapsulaTrackOnce("stylist_cta", "stylist_cta_click", { intent_source: "card_swap_zara", lang: lang });
+            renderDynamic();
+          } else if (act === "client-swap") {
+            var id = btn.getAttribute("data-id");
+            clientSwappedIds[id] = !clientSwappedIds[id];
+            if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id], lang: lang });
+            renderDynamic();
+          }
+          return;
+        }
+        var filterTarget = e.target.closest("[data-filter-piece]");
+        if (filterTarget) {
+          var pieceId = filterTarget.getAttribute("data-filter-piece");
+          selectedPieceId = selectedPieceId === pieceId ? null : pieceId;
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_piece_filter", { piece_id: selectedPieceId || "cleared", lang: lang });
           renderDynamic();
         }
+      });
+
+      document.getElementById("items-grid").addEventListener("change", function (e) {
+        var fileInput = e.target.closest("input[data-upload-id]");
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+        var itemId = fileInput.getAttribute("data-upload-id");
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          customPhotos[itemId] = ev.target.result;
+          clientSwappedIds[itemId] = true;
+          if (window.KapsulaTrack) window.KapsulaTrack("demo_local_photo_swap", { item_id: itemId, lang: lang });
+          renderDynamic();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
       });
 
       document.getElementById("outfit-grid").addEventListener("click", function (e) {
@@ -511,6 +598,11 @@
       document.querySelectorAll("[data-demo-lang]").forEach(function (b) {
         b.addEventListener("click", function () {
           lang = b.getAttribute("data-demo-lang");
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set("lang", lang);
+            window.history.replaceState(null, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+          } catch (e) {}
           if (window.KapsulaTrack) window.KapsulaTrack("lang_toggle", { next_lang: lang });
           renderStaticCopy();
           renderDynamic();
