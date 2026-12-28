@@ -132,6 +132,17 @@
   gap: 14px;
 }
 
+.sandbox-look-card .outfit-spread {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: 330px;
+}
+
+.sandbox-look-card .mini-tile {
+  min-height: 0;
+  min-width: 0;
+}
+
 .sandbox-topbar {
   display: flex;
   align-items: center;
@@ -272,5 +283,8 @@
   }
   .sandbox-shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sandbox-look-card .outfit-spread {
+    height: 245px;
   }
 }
