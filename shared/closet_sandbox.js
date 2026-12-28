@@ -54,17 +54,21 @@
     }, [[]]);
   }
 
-  function generateLooks() {
-    var active = items.filter(function (i) { return i.active; });
+  function generateLooksFrom(itemList, wKey, occKey) {
+    var active = itemList.filter(function (i) { return i.active; });
     var groups = ["outer", "top", "bottom", "shoes"].map(function (slot) {
       return active.filter(function (i) { return i.slot === slot; });
     });
-    var weather = WEATHER_MODES[weatherKey];
+    var weather = WEATHER_MODES[wKey] || WEATHER_MODES.rain2;
     var combos = cartesianProduct(groups).map(function (pieces) {
-      return { pieces: pieces, score: scoreLook(pieces, weather, occasionKey) };
+      return { pieces: pieces, score: scoreLook(pieces, weather, occKey) };
     });
     combos.sort(function (a, b) { return b.score - a.score; });
     return combos;
+  }
+
+  function generateLooks() {
+    return generateLooksFrom(items, weatherKey, occasionKey);
   }
 
   function renderSandbox() {
@@ -202,35 +206,47 @@
     if (e.target.closest("[data-sb-wear]")) logCurrentLook();
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    var root = document.getElementById("closet-sandbox-root");
-    if (!root) return;
-    root.addEventListener("click", handleSandboxClick);
+  if (typeof module === "object" && module.exports) {
+    module.exports = {
+      BASE_ITEMS: BASE_ITEMS,
+      WEATHER_MODES: WEATHER_MODES,
+      scoreLook: scoreLook,
+      cartesianProduct: cartesianProduct,
+      generateLooksFrom: generateLooksFrom
+    };
+  }
 
-    root.addEventListener("change", function (e) {
-      if (e.target.id !== "sb-upload-input" || !e.target.files || !e.target.files[0]) return;
-      var reader = new FileReader();
-      reader.onload = function (ev) {
-        var idx = items.length + 1;
-        items.unshift({
-          id: "custom_" + idx,
-          slot: "top",
-          photo: ev.target.result,
-          en: "My Photo #" + idx,
-          pl: "Moje zdjęcie #" + idx,
-          warm: true,
-          tags: ["everyday", "work", "evening"],
-          active: true,
-          wears: 0
-        });
-        lookCursor = 0;
-        if (window.KapsulaTrack) window.KapsulaTrack("sandbox_local_photo", {});
-        renderSandbox();
-      };
-      reader.readAsDataURL(e.target.files[0]);
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var root = document.getElementById("closet-sandbox-root");
+      if (!root) return;
+      root.addEventListener("click", handleSandboxClick);
+
+      root.addEventListener("change", function (e) {
+        if (e.target.id !== "sb-upload-input" || !e.target.files || !e.target.files[0]) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var idx = items.length + 1;
+          items.unshift({
+            id: "custom_" + idx,
+            slot: "top",
+            photo: ev.target.result,
+            en: "My Photo #" + idx,
+            pl: "Moje zdjęcie #" + idx,
+            warm: true,
+            tags: ["everyday", "work", "evening"],
+            active: true,
+            wears: 0
+          });
+          lookCursor = 0;
+          if (window.KapsulaTrack) window.KapsulaTrack("sandbox_local_photo", {});
+          renderSandbox();
+        };
+        reader.readAsDataURL(e.target.files[0]);
+      });
+
+      document.addEventListener("kapsula:lang", renderSandbox);
+      renderSandbox();
     });
-
-    document.addEventListener("kapsula:lang", renderSandbox);
-    renderSandbox();
-  });
+  }
 })();
