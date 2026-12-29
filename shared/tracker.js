@@ -129,6 +129,28 @@
     });
   }
 
+  function validateContactField(form, data) {
+    var input = form.querySelector("input[name='email']");
+    if (!input) return true;
+    var val = String(data.email || "").trim();
+    var ok = val.length > 0 && val.indexOf(",") === -1 && !/\s/.test(val) &&
+      (/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]{2,}$/.test(val) || (input.type === "text" && /^@[A-Za-z0-9._]{2,30}$/.test(val)));
+    if (!ok) {
+      var msg = getLang() === "pl"
+        ? "Podaj poprawny e-mail lub jeden nick @instagram."
+        : "Enter a valid email address or one @handle.";
+      input.setCustomValidity(msg);
+      input.reportValidity();
+      input.addEventListener("input", function clearErr() {
+        input.setCustomValidity("");
+        input.removeEventListener("input", clearErr);
+      });
+      return false;
+    }
+    input.setCustomValidity("");
+    return true;
+  }
+
   function setupSignupForm() {
     var form = document.querySelector("form[data-kapsula-form]");
     if (!form) return;
@@ -138,6 +160,7 @@
       var fd = new FormData(form);
       var data = {};
       fd.forEach(function (v, k) { data[k] = String(v).trim(); });
+      if (!validateContactField(form, data)) return;
 
       var formKind = form.getAttribute("data-kapsula-form") || "signup_submit";
       track(formKind, data);
@@ -146,12 +169,10 @@
       if (box) {
         var mailLink = box.querySelector("[data-mailto-fallback]");
         if (mailLink) {
-          var subject = encodeURIComponent("CapsuleFolio (" + getArm() + ") — " + (data.email || "lead"));
+          var subject = encodeURIComponent("CapsuleFolio (" + getArm() + ") — " + data.email);
           var body = encodeURIComponent(JSON.stringify(data, null, 2));
           mailLink.setAttribute("href", "mailto:" + (cfg.fallbackEmail || "hello@capsulefolio.com") + "?subject=" + subject + "&body=" + body);
-          if (cfg.endpointUrl) {
-            mailLink.style.display = "none";
-          }
+          mailLink.style.display = "inline-flex";
         }
         box.classList.add("visible");
         form.style.display = "none";

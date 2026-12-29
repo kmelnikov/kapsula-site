@@ -26,8 +26,8 @@
           <button type="button" class="lang-btn" data-demo-lang="pl">PL</button>
         </div>
         <div class="mode-bar" role="tablist" aria-label="View mode">
-          <button type="button" class="mode-btn active" data-mode="client" id="btn-mode-client">Client view</button>
-          <button type="button" class="mode-btn stylist" data-mode="stylist" id="btn-mode-stylist">Stylist mode ✦</button>
+          <button type="button" role="tab" aria-selected="true" class="mode-btn active" data-mode="client" id="btn-mode-client">Client view</button>
+          <button type="button" role="tab" aria-selected="false" class="mode-btn stylist" data-mode="stylist" id="btn-mode-stylist">Stylist mode ✦</button>
         </div>
       </div>
     </header>
@@ -344,6 +344,13 @@
         priv.textContent = c.privacyLabel;
       }
 
+      function renderOccasionFilters() {
+        var c = COPY[lang];
+        document.getElementById("occasion-filters").innerHTML = c.filters.map(function (f) {
+          return '<button type="button" class="filter-chip ' + (activeFilter === f.id ? "active" : "") + '" data-filter="' + f.id + '">' + f.label + '</button>';
+        }).join("");
+      }
+
       function renderStaticCopy() {
         var c = COPY[lang];
         document.documentElement.setAttribute("lang", lang);
@@ -385,23 +392,13 @@
         document.getElementById("plan-pills").innerHTML = c.plans.map(function (p, i) {
           return '<label class="pill-choice"><input type="radio" name="plan" value="' + p.val + '"' + (i === 0 ? " checked" : "") + ' /><span>' + p.label + '</span></label>';
         }).join("");
-        document.getElementById("occasion-filters").innerHTML = c.filters.map(function (f) {
-          return '<button type="button" class="filter-chip ' + (activeFilter === f.id ? "active" : "") + '" data-filter="' + f.id + '">' + f.label + '</button>';
-        }).join("");
+        renderOccasionFilters();
       }
 
       function getItemDisplay(it) {
         var c = COPY[lang];
         var basePhoto = GARMENT_PHOTOS[it.id] || "";
-        if (it.id === "coat" && zaraReplaced) {
-          return {
-            name: c.replacementName, store: c.replacementStore, price: c.replacementPrice,
-            photo: GARMENT_PHOTOS.coatReplacement, ownTint: false, isOwn: false, isDead: false,
-            status: c.badgeUpdated, statusClass: "", cardClass: "swapped", showBadge: true,
-            shopUrl: core.buildAffiliateUrl(c.replacementStore, c.replacementName, true)
-          };
-        }
-        if (clientSwappedIds[it.id]) {
+        if (mode === "client" && clientSwappedIds[it.id]) {
           var customSrc = customPhotos[it.id];
           var altSrc = OWN_ALT_PHOTOS[it.id];
           return {
@@ -410,6 +407,14 @@
             ownTint: !customSrc && !altSrc, isOwn: true, isDead: false,
             status: c.badgeMine, statusClass: "mine", cardClass: "swapped", showBadge: true,
             shopUrl: ""
+          };
+        }
+        if (it.id === "coat" && zaraReplaced) {
+          return {
+            name: c.replacementName, store: c.replacementStore, price: c.replacementPrice,
+            photo: GARMENT_PHOTOS.coatReplacement, ownTint: false, isOwn: false, isDead: false,
+            status: c.badgeUpdated, statusClass: "", cardClass: "swapped", showBadge: true,
+            shopUrl: core.buildAffiliateUrl(c.replacementStore, c.replacementName, true)
           };
         }
         var isDead = it.dead && !zaraReplaced;
@@ -597,6 +602,11 @@
       document.getElementById("items-grid").addEventListener("change", function (e) {
         var fileInput = e.target.closest("input[data-upload-id]");
         if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+        var file = fileInput.files[0];
+        if (!core.isSupportedImageFile(file)) {
+          fileInput.value = "";
+          return;
+        }
         var itemId = fileInput.getAttribute("data-upload-id");
         var reader = new FileReader();
         reader.onload = function (ev) {
@@ -605,19 +615,25 @@
           if (window.KapsulaTrack) window.KapsulaTrack("demo_local_photo_swap", { item_id: itemId, lang: lang });
           renderDynamic();
         };
-        reader.readAsDataURL(fileInput.files[0]);
+        reader.readAsDataURL(file);
       });
 
       document.getElementById("outfit-grid").addEventListener("click", function (e) {
         if (e.target.closest("[data-reset-all-filters]")) {
           selectedPieceId = null;
           activeFilter = "all";
-          renderStaticCopy();
+          renderOccasionFilters();
           renderDynamic();
           return;
         }
-        if (e.target.closest(".mini-tile") && window.KapsulaTrackOnce) {
-          window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", { intent_source: "outfit_tile", mode: mode, lang: lang });
+        var outfitShop = e.target.closest("a[data-outfit-shop]");
+        if (outfitShop && window.KapsulaTrackOnce) {
+          window.KapsulaTrackOnce("outbound_shop", "outbound_shop_click", {
+            intent_source: "outfit_shop_link",
+            item_id: outfitShop.getAttribute("data-outfit-shop"),
+            mode: mode,
+            lang: lang
+          });
         }
       });
 
@@ -629,7 +645,9 @@
 
       function syncModeButtons() {
         document.querySelectorAll(".mode-btn").forEach(function (x) {
-          x.classList.toggle("active", x.getAttribute("data-mode") === mode);
+          var isActive = x.getAttribute("data-mode") === mode;
+          x.classList.toggle("active", isActive);
+          x.setAttribute("aria-selected", isActive ? "true" : "false");
         });
       }
 

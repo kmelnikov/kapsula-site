@@ -8,8 +8,24 @@
     root.CapsuleDemoCore = api;
   }
 })(typeof globalThis !== "undefined" ? globalThis : window, function () {
-  var STYLIST_UTM_RE = /^(outreach|ig_ads|ig_dm|ig_bio|pl_buyer)/;
-  var PL_UTM_RE = /^(ig_ads|ig_dm|ig_bio|pl_buyer|pl_)/;
+  var STYLIST_UTM_RE = /^(outreach|ig_ads|ig_dm|ig_bio|ig_optin|pl_buyer|pl_pdf)/;
+  var PL_UTM_RE = /^(ig_ads|ig_dm|ig_bio|ig_optin|pl_buyer|pl_pdf|pl_)/;
+  var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  var SINGLE_EMAIL_RE = /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]{2,}$/;
+  var IG_HANDLE_RE = /^@[A-Za-z0-9._]{2,30}$/;
+
+  function isValidContact(raw) {
+    var v = String(raw || "").trim();
+    if (!v || v.indexOf(",") !== -1 || /\s/.test(v)) return false;
+    return SINGLE_EMAIL_RE.test(v) || IG_HANDLE_RE.test(v);
+  }
+
+  function isSupportedImageFile(file) {
+    if (!file || !file.type) return false;
+    if (String(file.type).toLowerCase().indexOf("image/") !== 0) return false;
+    if (typeof file.size === "number" && file.size > MAX_IMAGE_BYTES) return false;
+    return true;
+  }
 
   function resolveInitialLang(params) {
     var explicit = (params.get("lang") || "").toLowerCase();
@@ -81,6 +97,8 @@
     resolveInitialMode: resolveInitialMode,
     filterOutfits: filterOutfits,
     countLooksWithPiece: countLooksWithPiece,
-    buildAffiliateUrl: buildAffiliateUrl
+    buildAffiliateUrl: buildAffiliateUrl,
+    isValidContact: isValidContact,
+    isSupportedImageFile: isSupportedImageFile
   };
 });

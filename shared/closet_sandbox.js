@@ -22,11 +22,19 @@
     { id: "sneakers", slot: "shoes", photo: "../assets/garments/sneakers.png?v=4", en: "Linen Sneakers", pl: "Jasne sneakersy", warm: false, tags: ["everyday"], active: true, wears: 1 }
   ];
 
+  var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
   var items = BASE_ITEMS.map(function (x) { return Object.assign({}, x); });
   var weatherKey = "rain2";
   var occasionKey = "everyday";
   var lookCursor = 0;
   var lastLoggedCount = 0;
+  var uploadError = "";
+
+  function isImageUploadValid(file) {
+    if (!file || !file.type) return false;
+    if (String(file.type).toLowerCase().indexOf("image/") !== 0) return false;
+    return typeof file.size !== "number" || file.size <= MAX_IMAGE_BYTES;
+  }
 
   function currentLang() {
     return document.documentElement.getAttribute("lang") === "pl" ? "pl" : "en";
@@ -154,6 +162,7 @@
           '<p class="note" style="margin-bottom:12px;">' +
             (lang === "pl" ? "Klikaj rzeczy, aby wykluczyć je z kapsuły (np. w praniu) — zestawy przeliczają się natychmiast w przeglądarce." : "Tap any piece to toggle it in/out of today’s capsule (e.g. in laundry) — outfits recompute locally in milliseconds.") +
           '</p>' +
+          (uploadError ? '<p class="note" style="color:var(--warn-ink);font-weight:600;margin-bottom:10px;">' + uploadError + '</p>' : '') +
           '<div class="sandbox-shelf">' + shelfHtml + '</div>' +
         '</div>' +
       '</div>';
@@ -212,7 +221,8 @@
       WEATHER_MODES: WEATHER_MODES,
       scoreLook: scoreLook,
       cartesianProduct: cartesianProduct,
-      generateLooksFrom: generateLooksFrom
+      generateLooksFrom: generateLooksFrom,
+      isImageUploadValid: isImageUploadValid
     };
   }
 
@@ -224,6 +234,16 @@
 
       root.addEventListener("change", function (e) {
         if (e.target.id !== "sb-upload-input" || !e.target.files || !e.target.files[0]) return;
+        var file = e.target.files[0];
+        if (!isImageUploadValid(file)) {
+          uploadError = currentLang() === "pl"
+            ? "Wybierz plik graficzny (JPG/PNG/WebP do 15 MB)."
+            : "Please choose an image file (JPG/PNG/WebP under 15 MB).";
+          e.target.value = "";
+          renderSandbox();
+          return;
+        }
+        uploadError = "";
         var reader = new FileReader();
         reader.onload = function (ev) {
           var idx = items.length + 1;
