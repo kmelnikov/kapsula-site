@@ -64,6 +64,7 @@
           <button type="button" id="items-filter-clear" class="btn btn-outline" style="padding:4px 12px;min-height:30px;font-size:12px;"></button>
         </div>
       </div>
+      <p id="demo-upload-err" class="note" role="alert" style="display:none;color:var(--warn-ink);font-weight:600;margin:6px 0;"></p>
       <div id="items-grid" class="items-grid"></div>
     </section>
 
@@ -602,11 +603,19 @@
       document.getElementById("items-grid").addEventListener("change", function (e) {
         var fileInput = e.target.closest("input[data-upload-id]");
         if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+        var errEl = document.getElementById("demo-upload-err");
         var file = fileInput.files[0];
         if (!core.isSupportedImageFile(file)) {
           fileInput.value = "";
+          if (errEl) {
+            errEl.textContent = lang === "pl"
+              ? "Wybierz plik graficzny (JPG/PNG/WebP do 15 MB)."
+              : "Please choose an image file (JPG/PNG/WebP under 15 MB).";
+            errEl.style.display = "block";
+          }
           return;
         }
+        if (errEl) errEl.style.display = "none";
         var itemId = fileInput.getAttribute("data-upload-id");
         var reader = new FileReader();
         reader.onload = function (ev) {
