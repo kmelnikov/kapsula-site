@@ -8,11 +8,18 @@
   var firedOnce = {};
   var pageViewSent = false;
 
+  var BOT_UA_RE = /facebookexternalhit|facebookexternalua|facebot|meta-externalagent|meta-externalfetcher|facebookcatalog|google-inspectiontool|googlebot|applebot|bingbot|bingpreview|bytespider|pinterest|discordbot|slackbot|slack-imgproxy|whatsapp|telegrambot|twitterbot|linkedinbot|embedly|petalbot|yandexbot|semrush|ahrefs|mj12bot|headlesschrome|headless|puppeteer|playwright|phantomjs|bot\b|crawler|spider|curl|python-urllib|lighthouse/;
+
   function isLikelyBot() {
+    if (typeof window !== "undefined" && window.CapsuleDemoCore && window.CapsuleDemoCore.isLikelyBotEnv) {
+      return window.CapsuleDemoCore.isLikelyBotEnv(typeof navigator !== "undefined" ? navigator : null, window);
+    }
     if (typeof navigator === "undefined") return false;
     if (navigator.webdriver) return true;
     var ua = (navigator.userAgent || "").toLowerCase();
-    return /facebookexternalhit|facebot|meta-externalagent|facebookcatalog|bot|crawler|spider|headless|slackbot|slack-imgproxy|whatsapp|telegrambot|twitterbot|linkedinbot|curl|python-urllib|bingpreview|lighthouse/.test(ua);
+    if (BOT_UA_RE.test(ua)) return true;
+    if (typeof window !== "undefined" && window.innerWidth === 0 && window.innerHeight === 0) return true;
+    return false;
   }
 
   function getArm() {
@@ -26,6 +33,10 @@
 
   function sendEvent(eventName, extra) {
     if (isLikelyBot()) return null;
+    var extraCopy = Object.assign({}, extra || {});
+    if (extraCopy.intent_source && !extraCopy.segment) {
+      extraCopy.segment = String(extraCopy.intent_source).slice(0, 60);
+    }
     var payload = Object.assign(
       {
         ts: new Date().toISOString(),
@@ -38,7 +49,7 @@
         utm_campaign: (params.get("utm_campaign") || "").slice(0, 80),
         referrer: (document.referrer || "").slice(0, 160)
       },
-      extra || {}
+      extraCopy
     );
 
     if (cfg.endpointUrl) {
@@ -62,7 +73,11 @@
   function ensurePageView(trigger) {
     if (pageViewSent || isLikelyBot()) return;
     pageViewSent = true;
-    sendEvent("page_view", { verified_human: true, pv_trigger: trigger || "dwell_2s" });
+    var pvTrigger = trigger || "dwell_2s";
+    sendEvent("page_view", { verified_human: true, pv_trigger: pvTrigger });
+    if (getArm() === "demo") {
+      sendEvent("human_demo_visit", { verified_human: true, intent_source: pvTrigger });
+    }
   }
 
   function track(eventName, extra) {
@@ -183,6 +198,16 @@
   function scheduleHumanPageView() {
     if (isLikelyBot()) return;
     var timer = null;
+    function onHumanSignal() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      ensurePageView("human_interaction");
+    }
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, onHumanSignal, { once: true, passive: true });
+    });
     function armTimer() {
       if (pageViewSent || timer || document.visibilityState !== "visible") return;
       timer = setTimeout(function () {

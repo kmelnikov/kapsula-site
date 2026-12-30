@@ -587,6 +587,9 @@
             var id = btn.getAttribute("data-id");
             clientSwappedIds[id] = !clientSwappedIds[id];
             if (window.KapsulaTrack) window.KapsulaTrack("demo_client_swap", { item_id: id, mine: !!clientSwappedIds[id], lang: lang });
+            if (window.KapsulaTrackOnce) {
+              window.KapsulaTrackOnce("shopper_intent", "shopper_intent_click", { intent_source: "client_swap_own", item_id: id, lang: lang });
+            }
             renderDynamic();
           }
           return;
@@ -622,6 +625,9 @@
           customPhotos[itemId] = ev.target.result;
           clientSwappedIds[itemId] = true;
           if (window.KapsulaTrack) window.KapsulaTrack("demo_local_photo_swap", { item_id: itemId, lang: lang });
+          if (window.KapsulaTrackOnce) {
+            window.KapsulaTrackOnce("shopper_intent", "shopper_intent_click", { intent_source: "local_photo_swap", item_id: itemId, lang: lang });
+          }
           renderDynamic();
         };
         reader.readAsDataURL(file);

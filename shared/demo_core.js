@@ -13,6 +13,18 @@
   var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
   var SINGLE_EMAIL_RE = /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]{2,}$/;
   var IG_HANDLE_RE = /^@[A-Za-z0-9._]{2,30}$/;
+  var BOT_UA_RE = /facebookexternalhit|facebookexternalua|facebot|meta-externalagent|meta-externalfetcher|facebookcatalog|google-inspectiontool|googlebot|applebot|bingbot|bingpreview|bytespider|pinterest|discordbot|slackbot|slack-imgproxy|whatsapp|telegrambot|twitterbot|linkedinbot|embedly|petalbot|yandexbot|semrush|ahrefs|mj12bot|headlesschrome|headless|puppeteer|playwright|phantomjs|bot\b|crawler|spider|curl|python-urllib|lighthouse/;
+
+  function isLikelyBotEnv(nav, win) {
+    if (!nav) return false;
+    if (nav.webdriver) return true;
+    var ua = String(nav.userAgent || "").toLowerCase();
+    if (BOT_UA_RE.test(ua)) return true;
+    if (win && typeof win.innerWidth === "number" && typeof win.innerHeight === "number") {
+      if (win.innerWidth === 0 && win.innerHeight === 0) return true;
+    }
+    return false;
+  }
 
   function isValidContact(raw) {
     var v = String(raw || "").trim();
@@ -99,6 +111,7 @@
     countLooksWithPiece: countLooksWithPiece,
     buildAffiliateUrl: buildAffiliateUrl,
     isValidContact: isValidContact,
-    isSupportedImageFile: isSupportedImageFile
+    isSupportedImageFile: isSupportedImageFile,
+    isLikelyBotEnv: isLikelyBotEnv
   };
 });
