@@ -1,0 +1,46 @@
+# CapsuleFolio
+
+> CapsuleFolio helps people plan outfits from their own clothes. It also offers a pilot for stylists who want to turn a finished Canva PDF into an interactive Living Lookbook.
+
+## What it does
+
+The Android and iOS app recognizes clothing photos on the device and lays out outfits as grids of individual pieces. The site offers invitations to a closed beta through Google Play for Android and TestFlight for iOS.
+
+- [Morning routine](https://capsulefolio.com/morning/): Photograph five pieces you often reach for. The app suggests one outfit, taking recent wear, warmth and rain into account. The forecast covers today and the next two days.
+- [Carry-on capsule](https://capsulefolio.com/trip/): The example combines nine pieces into 14 outfits. Review the combinations before packing to spot pieces that do not go with the rest. The travel capsule works in airplane mode.
+- [Request a beta invite](https://capsulefolio.com/closet/#beta-form): Enter an email address and choose a phone platform. The form asks about the number of items you would add and what price would feel fair. The choices are survey responses.
+
+## Live interactive routes
+
+- [Closet sandbox](https://capsulefolio.com/closet/#live-sandbox): Change the weather or occasion to see outfit suggestions. Mark an outfit as worn to see the rotation change. You can try your own photo in the browser.
+- [Living Lookbook](https://capsulefolio.com/demo/): The sample autumn–winter capsule contains eight pieces and six outfits. Select a piece to see which outfits use it. Combine that selection with an office, rainy walk or dinner filter.
+- [Client view](https://capsulefolio.com/demo/?mode=client): Choose “Swap with my own” to try an alternative or use a local photo. Switch back to the stylist’s pick to undo the change.
+- [Stylist mode](https://capsulefolio.com/demo/?mode=stylist): Replace the sold-out trench coat with a wool overcoat across four sample outfits. Reset the demo to undo the swap. The buyer count and stock messages illustrate the scenario.
+- [Stylist pilot](https://capsulefolio.com/demo/#pilot-form): Leave an Instagram handle or email address to request a conversion. The pilot takes a finished Canva PDF and returns a private, branded link to try with clients. The form collects contact details and preferences. PDF transfer is a separate step.
+
+## Privacy and data handling
+
+- [Mobile app](https://capsulefolio.com/privacy/): Clothing photos, wardrobe items, capsules, wear history and settings stay on the device. The app requires no account.
+- Optional weather forecasts use the city typed in Settings. Open-Meteo receives the city name without GPS coordinates.
+- The optional Gemini stylist uses text and requires the user's own API key. Clothing photos are excluded.
+- Firebase Analytics and Crashlytics are off by default. The policy describes opt-in, two-month retention, and controls for opting out and deleting data in Settings.
+- The website privacy policy states that the site uses no cookies, localStorage or third-party pixels. Photos selected in the browser demos stay local. Contact details submitted through the forms are used for beta invitations or the sample PDF conversion.
+
+## Languages
+
+- [English (EN)](https://capsulefolio.com/?lang=en) and [Polish (PL)](https://capsulefolio.com/?lang=pl) are available through the language switch.
+- Append `?lang=pl` to a canonical URL for Polish, as in the [Polish lookbook demo](https://capsulefolio.com/demo/?lang=pl).
+
+## Contact
+
+- [hello@capsulefolio.com](mailto:hello@capsulefolio.com): Beta invitations, stylist pilot questions and contact data deletion requests.
+- The privacy policy names Konstantin Melnikov in Krakow, Poland as the controller.
+
+## Canonical URLs
+
+- [Home](https://capsulefolio.com/)
+- [Closet](https://capsulefolio.com/closet/)
+- [Morning](https://capsulefolio.com/morning/)
+- [Trip](https://capsulefolio.com/trip/)
+- [Living Lookbook](https://capsulefolio.com/demo/)
+- [Privacy](https://capsulefolio.com/privacy/)

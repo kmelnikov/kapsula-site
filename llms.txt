@@ -1,0 +1,31 @@
+# CapsuleFolio
+
+> CapsuleFolio is an offline-first wardrobe app in closed beta for Android and iOS. Its Living Lookbook demo shows stylists how clients can explore a capsule guide in a browser.
+
+## What it does
+
+- [Morning outfits](https://capsulefolio.com/morning/): Start with five pieces you wear often and get an outfit suggestion based on the weather and recent wear.
+- [Carry-on packing](https://capsulefolio.com/trip/): See an example of nine pieces arranged into 14 outfits for a trip.
+
+## Live interactive routes
+
+- [Closet sandbox](https://capsulefolio.com/closet/): Change the weather or occasion, mark an outfit as worn, or try a photo locally.
+- [Living Lookbook](https://capsulefolio.com/demo/): Filter looks by garment or occasion. In stylist mode, try replacing a sold-out item across the sample outfits.
+
+## Privacy and data handling
+
+- [Privacy policy](https://capsulefolio.com/privacy/): The mobile app keeps wardrobe photos on the device. Optional network features include forecasts for a city you enter. The site uses contact details for beta invitations and the PDF pilot.
+
+## Languages
+
+- [English (EN)](https://capsulefolio.com/?lang=en) and [Polish (PL)](https://capsulefolio.com/?lang=pl): Use the language switch or append `?lang=pl` to a page URL.
+
+## Contact
+
+- [hello@capsulefolio.com](mailto:hello@capsulefolio.com) for beta access, the stylist pilot or contact data deletion.
+
+## Canonical URLs
+
+- [CapsuleFolio](https://capsulefolio.com/): Home and workflow overview.
+- [Sitemap](https://capsulefolio.com/sitemap.xml): All six public pages without language parameters.
+- [Full reference](https://capsulefolio.com/llms-full.txt): Demo controls, beta access and privacy details.

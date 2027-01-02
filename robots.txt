@@ -1,4 +1,24 @@
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+Disallow: /outreach/
+Disallow: /tools/
+Disallow: /api/
+Allow: /
+
 User-agent: *
+Disallow: /outreach/
+Disallow: /tools/
+Disallow: /api/
 Allow: /
 
 Sitemap: https://capsulefolio.com/sitemap.xml
